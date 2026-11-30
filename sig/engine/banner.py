@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kelsie Jimenez seasonal signature banner.
 Usage: python3 banner.py THEME [--tagline "text"] [--out banner.gif]
-THEMES: plain, halloween, pie, newyear, sparkle
+THEMES: plain, halloween, pie, newyear, sparkle, bang (3-2-1 countdown + fireworks)
 """
 import sys, os, math, random, argparse, subprocess, shutil, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageChops
@@ -224,7 +224,72 @@ def sparkle(g,x,y,s,col):
              (x-math.cos(a)*s,y-math.sin(a)*s),(x-math.cos(a+math.pi/2)*s*.18,y-math.sin(a+math.pi/2)*s*.18)]
         g.polygon([(px*S,py*S) for px,py in pts],fill=col)
 
+# ---------- countdown + fireworks (theme "bang") ----------
+BANG_BURSTS=[  # (x, y, radius, start, rocket_from_y or None, colors)
+    (848,80,64,4.00,300,[GOLD,GLINT,(255,255,255),(236,150,120)]),
+    (492,260,40,4.30,300,[(255,255,255),GLINT,GOLD]),
+    (690,32,28,4.55,None,[GOLD,GLINT,(236,150,120)]),
+    (848,80,50,5.35,None,[GLINT,(255,255,255),GOLD]),
+]
+COUNT_X,COUNT_Y=828,256
+
+def _shade(c,b): return tuple(max(0,min(255,int(v*b))) for v in c)
+
+def countdown_numbers(im,t):
+    f_cache={}
+    for i,num in enumerate(('3','2','1')):
+        k=(t-2.45-i*0.5)/0.5
+        if not 0<=k<1: continue
+        size=int((58+30*(1-ease(min(1,k*2.5))))*S)
+        f=f_cache.setdefault(size,ImageFont.truetype(A('LiberationSerif-Regular.ttf'),size))
+        a=min(1,k*5)*(1-seg(k,0.7,1.0))
+        layer=Image.new('L',(W*S,H*S),0); d=ImageDraw.Draw(layer)
+        bb=d.textbbox((0,0),num,font=f)
+        d.text((COUNT_X*S-(bb[0]+bb[2])/2,COUNT_Y*S-(bb[1]+bb[3])/2),num,font=f,fill=int(255*a))
+        col=tuple(int(GOLD[j]+(GLINT[j]-GOLD[j])*(1-k)) for j in range(3))
+        im.paste(col,(0,0,W*S,H*S),layer)
+        # ring pulse around the number
+        g=ImageDraw.Draw(im); r=(34+22*k); rb=_shade(GOLD,(1-k)*0.9)
+        g.ellipse(((COUNT_X-r)*S,(COUNT_Y-r)*S,(COUNT_X+r)*S,(COUNT_Y+r)*S),outline=rb,width=2*S)
+
+def fireworks(g,t,state):
+    for bi,(bx,by,rad,start,ry,cols) in enumerate(BANG_BURSTS):
+        # rocket streak
+        if ry is not None:
+            k=(t-(start-0.35))/0.35
+            if 0<=k<1:
+                y=ry+(by-ry)*(1-(1-k)**2); y0=ry+(by-ry)*(1-(1-max(0,k-0.25))**2)
+                g.line((bx*S,y0*S,bx*S,y*S),fill=GOLD,width=2*S)
+                g.ellipse(((bx-2.2)*S,(y-2.2)*S,(bx+2.2)*S,(y+2.2)*S),fill=GLINT)
+        k=(t-start)/1.4
+        if not 0<=k<1: continue
+        if k<0.12:   # flash at the burst point
+            fl=1-k/0.12; r=rad*0.32*fl+4
+            g.ellipse(((bx-r)*S,(by-r)*S,(bx+r)*S,(by+r)*S),fill=_shade((255,250,225),fl))
+        for (ang,sp,ci,ph) in state[bi]:
+            def pos(kk):
+                d=rad*sp*(1-(1-min(1,kk*1.6))**3); drop=14*kk*kk
+                return bx+math.cos(ang)*d, by+math.sin(ang)*d+drop
+            b=(1-k)**1.3
+            if k>0.55: b*=0.55+0.45*max(0,math.sin(t*38+ph))
+            c=cols[ci%len(cols)]
+            x0,y0=pos(max(0,k-0.16)); x1,y1=pos(k)
+            g.line((x0*S,y0*S,x1*S,y1*S),fill=_shade(c,b*0.55),width=max(1,int(2.0*S)))
+            r=2.8*(1-k)+0.8
+            g.ellipse(((x1-r)*S,(y1-r)*S,(x1+r)*S,(y1+r)*S),fill=_shade(c,b))
+
 def theme_overlay(theme,im,g,t,rng_state):
+    if theme=='bang':
+        countdown_numbers(im,t); g=ImageDraw.Draw(im)
+        fireworks(g,t,rng_state['bursts'])
+        for (x,y,s,ph) in rng_state['twinkle']:
+            k=t-5.0
+            if k>0:
+                tw=max(0,math.sin(k*4+ph))**3
+                if tw>0.05:
+                    c=tuple(int(GOLD[j]+(GLINT[j]-GOLD[j])*tw) for j in range(3))
+                    sparkle(g,x,y,s*(0.4+0.6*tw),c)
+        return
     if theme=='halloween':
         for i,(x0,y0,sp,s,ph) in enumerate(rng_state):
             k=t-2.2-i*0.12
@@ -284,6 +349,14 @@ def theme_overlay(theme,im,g,t,rng_state):
 
 def theme_state(theme):
     rnd=random.Random(7)
+    if theme=='bang':
+        bursts=[[(2*math.pi*i/n+rnd.uniform(-.08,.08),math.sqrt(rnd.uniform(.12,1.0)),rnd.randrange(4),rnd.uniform(0,6.28)) for i in range(n)]
+                for n in (64,40,30,48)]
+        tw=[]
+        while len(tw)<16:
+            x,y=rnd.uniform(20,W-20),rnd.uniform(15,H-15)
+            if (x-cx)**2+(y-cy)**2>(RR+18)**2 and not (TX-10<x<870 and 25<y<230) and not (x>530 and y>222): tw.append((x,y,rnd.uniform(6,11),rnd.uniform(0,6.28)))
+        return {'bursts':bursts,'twinkle':tw}
     if theme=='halloween':
         return [(rnd.uniform(40,360),rnd.uniform(200,290),rnd.uniform(1.7,2.3),rnd.uniform(30,42),rnd.uniform(0,6)) for _ in range(5)]
     if theme=='pie':
@@ -303,15 +376,15 @@ def theme_state(theme):
         return pts
     return None
 
-DEFAULT_TAG={'turkey':'Happy Thanksgiving','snowman':'Happy Holidays','tree':'Merry Christmas','snow':'Happy Holidays','halloween':'Happy Halloween','pie':'Pie Night  ·  Nov 23','newyear':'Happy New Year','plain':'','sparkle':''}
-DUR={'turkey':5.0,'snowman':5.0,'tree':5.2,'snow':5.0,'plain':3.5,'halloween':5.2,'pie':5.0,'newyear':5.5,'sparkle':5.0}
+DEFAULT_TAG={'turkey':'Happy Thanksgiving','snowman':'Happy Holidays','tree':'Merry Christmas','snow':'Happy Holidays','halloween':'Happy Halloween','pie':'Pie Night  ·  Nov 23','newyear':'Happy New Year','plain':'','sparkle':'','bang':'Finishing 2026 with a bang'}
+DUR={'turkey':5.0,'snowman':5.0,'tree':5.2,'snow':5.0,'plain':3.5,'halloween':5.2,'pie':5.0,'newyear':5.5,'sparkle':5.0,'bang':6.8}
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('theme'); ap.add_argument('--tagline'); ap.add_argument('--out',default='banner.gif'); ap.add_argument('--width',type=int,default=920); ap.add_argument('--name',choices=['script','print'],default='script')
     a=ap.parse_args(); theme=a.theme; tag=a.tagline if a.tagline is not None else DEFAULT_TAG.get(theme,'')
     base,name=build_base(a.name); st=theme_state(theme); T=DUR.get(theme,4); fps=20
     tmp=tempfile.mkdtemp(); n=int(T*fps)+1
-    tag_start={'turkey':3.6,'snowman':3.3,'tree':4.1,'snow':2.6,'halloween':4.0,'pie':4.1,'newyear':2.6,'sparkle':2.6}.get(theme,2.6)
+    tag_start={'turkey':3.6,'snowman':3.3,'tree':4.1,'snow':2.6,'halloween':4.0,'pie':4.1,'newyear':2.6,'sparkle':2.6,'bang':5.2}.get(theme,2.6)
     for i in range(n):
         t=i/fps; im=base.copy(); g=signature(im,name,t); glint(g,t,2.45)
         theme_overlay(theme,im,g,t,st)
