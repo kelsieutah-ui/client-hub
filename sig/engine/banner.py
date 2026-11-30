@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kelsie Jimenez seasonal signature banner.
 Usage: python3 banner.py THEME [--tagline "text"] [--out banner.gif]
-THEMES: plain, halloween, pie, newyear, sparkle, bang (3-2-1 countdown + fireworks)
+THEMES: plain, halloween, pie, newyear, sparkle, bang (3, 2, 1 countdown then fireworks), fireworks (no countdown)
 """
 import sys, os, math, random, argparse, subprocess, shutil, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageChops
@@ -279,11 +279,13 @@ def fireworks(g,t,state):
             g.ellipse(((x1-r)*S,(y1-r)*S,(x1+r)*S,(y1+r)*S),fill=_shade(c,b))
 
 def theme_overlay(theme,im,g,t,rng_state):
-    if theme=='bang':
-        countdown_numbers(im,t); g=ImageDraw.Draw(im)
-        fireworks(g,t,rng_state['bursts'])
+    if theme in ('bang','fireworks'):
+        off=0 if theme=='bang' else 1.4   # fireworks = bang without the 3, 2, 1
+        if theme=='bang': countdown_numbers(im,t)
+        g=ImageDraw.Draw(im)
+        fireworks(g,t+off,rng_state['bursts'])
         for (x,y,s,ph) in rng_state['twinkle']:
-            k=t-5.0
+            k=t+off-5.0
             if k>0:
                 tw=max(0,math.sin(k*4+ph))**3
                 if tw>0.05:
@@ -349,7 +351,7 @@ def theme_overlay(theme,im,g,t,rng_state):
 
 def theme_state(theme):
     rnd=random.Random(7)
-    if theme=='bang':
+    if theme in ('bang','fireworks'):
         bursts=[[(2*math.pi*i/n+rnd.uniform(-.08,.08),math.sqrt(rnd.uniform(.12,1.0)),rnd.randrange(4),rnd.uniform(0,6.28)) for i in range(n)]
                 for n in (64,40,30,48)]
         tw=[]
@@ -376,15 +378,15 @@ def theme_state(theme):
         return pts
     return None
 
-DEFAULT_TAG={'turkey':'Happy Thanksgiving','snowman':'Happy Holidays','tree':'Merry Christmas','snow':'Happy Holidays','halloween':'Happy Halloween','pie':'Pie Night  ·  Nov 23','newyear':'Happy New Year','plain':'','sparkle':'','bang':'Finishing 2026 with a bang'}
-DUR={'turkey':5.0,'snowman':5.0,'tree':5.2,'snow':5.0,'plain':3.5,'halloween':5.2,'pie':5.0,'newyear':5.5,'sparkle':5.0,'bang':6.8}
+DEFAULT_TAG={'turkey':'Happy Thanksgiving','snowman':'Happy Holidays','tree':'Merry Christmas','snow':'Happy Holidays','halloween':'Happy Halloween','pie':'Pie Night  ·  Nov 23','newyear':'Happy New Year','plain':'','sparkle':'','bang':'Finishing 2026 with a bang','fireworks':'Happy New Year'}
+DUR={'turkey':5.0,'snowman':5.0,'tree':5.2,'snow':5.0,'plain':3.5,'halloween':5.2,'pie':5.0,'newyear':5.5,'sparkle':5.0,'bang':6.8,'fireworks':5.4}
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('theme'); ap.add_argument('--tagline'); ap.add_argument('--out',default='banner.gif'); ap.add_argument('--width',type=int,default=920); ap.add_argument('--name',choices=['script','print'],default='script')
     a=ap.parse_args(); theme=a.theme; tag=a.tagline if a.tagline is not None else DEFAULT_TAG.get(theme,'')
     base,name=build_base(a.name); st=theme_state(theme); T=DUR.get(theme,4); fps=20
     tmp=tempfile.mkdtemp(); n=int(T*fps)+1
-    tag_start={'turkey':3.6,'snowman':3.3,'tree':4.1,'snow':2.6,'halloween':4.0,'pie':4.1,'newyear':2.6,'sparkle':2.6,'bang':5.2}.get(theme,2.6)
+    tag_start={'turkey':3.6,'snowman':3.3,'tree':4.1,'snow':2.6,'halloween':4.0,'pie':4.1,'newyear':2.6,'sparkle':2.6,'bang':5.2,'fireworks':3.8}.get(theme,2.6)
     for i in range(n):
         t=i/fps; im=base.copy(); g=signature(im,name,t); glint(g,t,2.45)
         theme_overlay(theme,im,g,t,st)
