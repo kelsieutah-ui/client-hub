@@ -1,8 +1,8 @@
 {
-  "current_theme": "turkey",
+  "current_theme": "snowman",
   "current_name_style": "print",
-  "current_tagline": "Happy Thanksgiving",
-  "updated": "2026-11-24",
+  "current_tagline": "Happy Holidays",
+  "updated": "2026-11-30",
   "history": [
     {
       "date": "2026-10-24",
@@ -27,6 +27,12 @@
       "theme": "turkey",
       "name_style": "print",
       "tagline": "Happy Thanksgiving"
+    },
+    {
+      "date": "2026-11-30",
+      "theme": "snowman",
+      "name_style": "print",
+      "tagline": "Happy Holidays"
     }
   ]
 }
