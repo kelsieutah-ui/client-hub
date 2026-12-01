@@ -1,8 +1,8 @@
 {
   "current_theme": "snowman",
-  "current_name_style": "print",
+  "current_name_style": "script",
   "current_tagline": "Happy Holidays",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "history": [
     {
       "date": "2026-10-24",
@@ -14,13 +14,13 @@
       "date": "2026-11-01",
       "theme": "pie",
       "name_style": "print",
-      "tagline": "Pie Night  ·  Nov 23"
+      "tagline": "Pie Night  \u00b7  Nov 23"
     },
     {
       "date": "2026-11-15",
       "theme": "pie",
       "name_style": "script",
-      "tagline": "Pie Night  ·  Nov 23"
+      "tagline": "Pie Night  \u00b7  Nov 23"
     },
     {
       "date": "2026-11-24",
@@ -32,6 +32,12 @@
       "date": "2026-11-30",
       "theme": "snowman",
       "name_style": "print",
+      "tagline": "Happy Holidays"
+    },
+    {
+      "date": "2026-12-01",
+      "theme": "snowman",
+      "name_style": "script",
       "tagline": "Happy Holidays"
     }
   ]
