@@ -208,9 +208,11 @@ function setHint(main, sub, more) {
   moreBtn.hidden = !more;
 }
 function idleHint() {
-  if (S.coins > 0) { S.phase = 'coin'; setHint('Drag a coin into the slot', coinWord(S.coins)); }
-  else if (!S.unlocked) { S.phase = 'out'; setHint('Out of coins', null, true); }
-  else { S.phase = 'done'; setHint('Thanks for playing', 'Kelsie will be in touch'); }
+  const left = F.length - S.found.length;
+  moreBtn.textContent = S.unlocked ? 'Reload 3 coins' : 'Get the video tour';
+  if (left <= 0) { S.phase = 'done'; setHint('You found all ' + F.length + ' spots!'); }
+  else if (S.coins > 0) { S.phase = 'coin'; setHint('Drag a coin into the slot', coinWord(S.coins)); }
+  else { S.phase = 'out'; setHint('Out of coins', null, true); }
   stage.classList.toggle('coinhint', S.phase === 'coin' && S.found.length === 0);
 }
 const shake = el => el.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-6px)'}, {transform: 'translateX(6px)'}, {transform: 'translateX(0)'}], {duration: 280});
@@ -556,7 +558,7 @@ canvas.addEventListener('keydown', e => {
   if (S.phase === 'coin') { const c = coins.find(x => x.st === 'home'); if (c) insertCoin(c); }
   else if (S.phase === 'crank') tween(90, 280);
   else if (S.phase === 'open') openCap(1);
-  else if (S.phase === 'out') showForm();
+  else if (S.phase === 'out') moreAction();
 });
 
 /* ---------- coin into slot ---------- */
@@ -688,6 +690,7 @@ function start(d) {
     if (Array.isArray(d.order) && d.order.length === F.length) S.order = d.order;
     let n = S.found.length; for (const c of caps) { if (n <= 0) break; if (!c.out) { c.out = true; c.t0 = -1e9; n--; } }
   }
+  try { if (localStorage.getItem('kjCapsule2201194') === '1') S.unlocked = true; } catch (e) {}
   makeCoins(S.coins, false); idleHint(); requestAnimationFrame(frame);
 }
 window.__makeCoins = makeCoins;
@@ -708,14 +711,17 @@ function reveal() {
 }
 function showCard(fi) {
   const f = F[fi], n = S.found.length;
-  let act;
-  if (S.coins > 0 && n < F.length) act = '<button class="btn" id="again" type="button">Play again <small>' + coinWord(S.coins) + ' left</small></button>' + (S.unlocked ? '' : '<button class="link" id="tour" type="button">Get the video tour</button>');
+  let act; const left = F.length - n;
+  const finale = TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour</a>' : '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>';
+  if (left <= 0) act = '<p class="fact"><strong>That\'s all ' + F.length + ' spots!</strong> You found every one in the machine.</p>' + finale + '<button class="link" id="again" type="button">Back to the machine</button>';
+  else if (S.coins > 0) act = '<button class="btn" id="again" type="button">Play again <small>' + coinWord(S.coins) + ' left</small></button>' + (S.unlocked ? '' : '<button class="link" id="tour" type="button">Get the video tour</button>');
   else if (!S.unlocked) act = '<p class="fact">That was your last free coin. ' + (F.length - n) + ' more spots are still inside.</p><button class="btn" id="getmore" type="button">Get the video tour <small>+ 3 coins</small></button>';
-  else act = (TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour</a>' : '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>') + '<button class="link" id="again" type="button">Back to the machine</button>';
+  else act = '<p class="fact">' + left + (left === 1 ? ' more spot is' : ' more spots are') + ' still inside.</p><button class="btn" id="reload" type="button">Reload 3 coins</button>';
   openSheet('<div class="grab"></div><p class="lbl"><span>Spot ' + n + ' of ' + F.length + ' found</span>' + dots() + '</p>' +
     '<figure class="print"><img src="' + f.img + '" alt="' + f.alt + '"></figure><h2>' + f.t + '</h2><p class="fact">' + f.f + '</p>' + act +
     '<p class="fine">Photos from the MLS listing. Some are digitally altered.</p>');
-  const again = $('#again'), tour = $('#tour'), gm = $('#getmore');
+  const again = $('#again'), tour = $('#tour'), gm = $('#getmore'), rl = $('#reload');
+  if (rl) rl.onclick = () => { closeSheet(); setTimeout(reloadCoins, 300); };
   if (again) again.onclick = () => { closeSheet(); idleHint(); };
   if (tour) tour.onclick = () => showForm();
   if (gm) gm.onclick = () => showForm();
@@ -725,7 +731,7 @@ function showForm() {
   if (renderer) S.phase = 'form';
   openSheet('<div class="grab"></div><h2>Get the video tour</h2>' +
     '<p class="fact">Pop in your info and Kelsie will send you:</p>' +
-    '<ul class="perks"><li>' + PERK + 'The full video walkthrough</li><li>' + PERK + 'The floor plan</li><li>' + PERK + 'The open house date</li>' + (renderer ? '<li>' + PERK + '3 more coins for the machine</li>' : '') + '</ul>' +
+    '<ul class="perks"><li>' + PERK + 'The full video walkthrough</li><li>' + PERK + 'The floor plan</li><li>' + PERK + 'The open house date</li>' + (renderer ? '<li>' + PERK + 'Free coins to find all 9 spots</li>' : '') + '</ul>' +
     '<form id="lead" novalidate>' +
     '<label for="fn">First name</label><input type="text" id="fn" name="firstName" autocomplete="given-name" required>' +
     '<label for="em">Email</label><input type="email" id="em" name="email" autocomplete="email" inputmode="email" required>' +
@@ -765,19 +771,21 @@ function submitLead(e) {
 }
 function done(sent) {
   S.unlocked = true;
+  if (sent) { try { localStorage.setItem('kjCapsule2201194', '1'); } catch (e) {} }
   const watch = sent && TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour now</a>' : '';
   openSheet('<div class="grab"></div><h2>' + (sent ? 'You\'re in!' : 'Preview: bonus round') + '</h2><p class="fact">' +
-    (sent ? 'Kelsie will send the video tour, the floor plan, and the open house date.' + (renderer ? ' 3 more coins just dropped into the dish.' : '') : 'Nothing was sent. Here are 3 coins so you can test the rest of the game.') +
+    (sent ? 'Kelsie will send the video tour, the floor plan, and the open house date.' + (renderer ? ' You get 3 more coins now, and you can reload any time until you find all 9 spots.' : '') : 'Nothing was sent. Here are 3 coins so you can test the rest of the game.') +
     '</p>' + watch + '<button class="' + (watch ? 'link' : 'btn') + '" id="back2" type="button">' + (renderer ? 'Back to the machine' : 'Close') + '</button>');
-  $('#back2').onclick = () => {
-    closeSheet();
-    if (!renderer) return;
-    S.coins += 3;
-    setTimeout(() => { window.__makeCoins(3, true); setTimeout(sfx.drop, 250); idleHint(); }, 300);
-  };
+  $('#back2').onclick = () => { closeSheet(); if (renderer) setTimeout(reloadCoins, 300); };
 }
-window.__reveal = reveal;
-moreBtn.addEventListener('click', () => { ac(); showForm(); });
+function moreAction() { if (S.unlocked) reloadCoins(); else showForm(); }
+function reloadCoins() {
+  const n = Math.min(3, F.length - S.found.length - S.coins);
+  if (n > 0 && window.__makeCoins) { S.coins += n; window.__makeCoins(n, true); setTimeout(sfx.drop, 250); track('capsule_reload', {coins: n}); }
+  idleHint();
+}
+window.__reveal = reveal; window.__idle = idleHint;
+moreBtn.addEventListener('click', () => { ac(); moreAction(); });
 }
 </script>
 </body>
