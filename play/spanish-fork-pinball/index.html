@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15121F">
+<meta name="description" content="Launch the ball, light up the best spots in this Spanish Fork home, and dodge the Waited to Offer hole. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spanish Fork Pinball: launch the ball, find the house">
+<meta property="og:description" content="7 free balls. 5 spots to find. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
+<meta property="og:url" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/">
+<meta property="og:image" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23C9A24A'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='24' text-anchor='middle' fill='%236F5019'%3EKJ%3C/text%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQR8LKWMLH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YQR8LKWMLH');</script>
+<title>Spanish Fork Pinball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&family=Tinos&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a real arcade pinball table, glossy and exciting, built around one Spanish Fork home
+   IDEA the listing's own twilight sky painted on a pinball playfield: launch the steel ball, hit the lit holes to reveal the home, avoid the "Waited to offer" drain
+   PICTURE the table in 3D under glass: chrome rails, glowing pop bumpers, lit saucers, real listing photos standing in the bottom slots
+   COLOUR night cabinet around a twilight playfield (indigo, magenta, sunset orange from the listing photo), chrome and white rubber
+   TYPE Anton for arcade lettering + Lato for text; Kelsie's name in Tinos
+   LAYOUT one phone screen: credit line, score bar, the table filling the rest, a hint under it */
+:root{color-scheme:dark;--bg:#15121F;--ink:#F6F2FA;--muted:#B9B0C9;--gold:#F2B84B;--pink:#E0628F;--card:#211C30}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 80% at 50% 30%,#2A2140 0%,#15121F 60%,#0D0B14 100%);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.app{height:100%;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cred{margin:0;font:700 16px/1.2 'Playfair Display',Georgia,serif;color:#fff}
+.by{margin:2px 0 0;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.kj{font:13px 'Tinos','Times New Roman',Times,serif;color:#E9E3F2}
+.nw{white-space:nowrap}
+.snd{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);display:grid;place-items:center;cursor:pointer;color:#fff}
+.snd svg{width:20px;height:20px}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:6px 12px}
+.score{font:28px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(242,184,75,.45)}
+.score small{display:block;font:700 10px Lato,sans-serif;letter-spacing:.12em;color:var(--muted);text-shadow:none;margin-bottom:2px}
+.chips{display:flex;gap:5px}
+.chip{width:28px;height:28px;border-radius:50%;background:#333 center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.15);filter:grayscale(1) brightness(.5);transition:filter .4s,box-shadow .4s,transform .4s}
+.chip.got{filter:none;box-shadow:0 0 0 2px var(--gold),0 0 12px rgba(242,184,75,.6);transform:scale(1.06)}
+.chip.pop{animation:chip .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes chip{from{transform:scale(2)}to{transform:scale(1.06)}}
+.balls{display:flex;gap:4px;justify-content:flex-end}
+.balls i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c9ced6 32%,#5d6470 100%);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.stage{position:relative;margin:0 -14px}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.loading{position:absolute;left:0;right:0;top:45%;margin:0;text-align:center;color:var(--muted)}
+.power{position:absolute;right:14px;bottom:16px;width:10px;height:120px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;opacity:0;transition:opacity .2s}
+.power.on{opacity:1}
+.power i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,#F2B84B,#E0628F)}
+.hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;color:#fff}
+.pill small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.more{border:0;border-radius:999px;background:var(--gold);color:#1B1526;font:900 15px Lato,sans-serif;min-height:44px;padding:0 18px;cursor:pointer}
+.reveal{position:absolute;left:50%;top:14px;z-index:5;width:min(320px,calc(100% - 32px));background:rgba(28,23,42,.94);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:8px 8px 12px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translate(-50%,-20px) scale(.92);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.reveal.on{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+.reveal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.reveal .panel{display:grid;place-items:center;width:100%;aspect-ratio:16/6;border-radius:12px;font:34px Anton,Impact,sans-serif;letter-spacing:.03em}
+.reveal .gold{background:linear-gradient(135deg,#FBE3A4,#F2B84B 55%,#C17F22);color:#2A1E08}
+.reveal .ghost{background:linear-gradient(135deg,#3B3550,#1E1A2B);color:#fff}
+.reveal h3{margin:10px 6px 2px;font:22px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.reveal p{margin:0 6px;font-size:15px;color:#E4DEEE}
+.reveal .fine{margin-top:6px;font-size:11px;line-height:1.35;color:var(--muted)}
+.tag{position:absolute;top:16px;left:16px;background:var(--gold);color:#2A1E08;font:900 11px Lato,sans-serif;letter-spacing:.06em;border-radius:999px;padding:4px 10px}
+.tag.bad{background:#fff;color:#1B1526}
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,10,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:520px;max-height:94vh;max-height:94svh;overflow:auto;background:#1C1729;color:var(--ink);border-radius:24px 24px 0 0;padding:0 0 max(18px,env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.5);-webkit-user-select:text;user-select:text}
+.hero{position:relative;height:clamp(170px,30vh,250px);overflow:hidden;border-radius:24px 24px 0 0}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#1C1729 0%,rgba(28,23,41,0) 55%)}
+.pad{padding:12px 20px 0}
+.sheet h1{margin:-34px 0 8px;position:relative;z-index:1;font:clamp(40px,12vw,56px)/.95 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.sheet h1 span{color:var(--gold)}
+.sheet h2{margin:10px 0 6px;font:30px/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.lead{margin:0 0 14px;color:#E4DEEE}
+.steps{list-style:none;margin:0 0 16px;padding:0}
+.steps li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.steps li:first-child{border-top:0}
+.steps b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1B1526;display:grid;place-items:center;font-size:12px}
+.perks{margin:0 0 4px;padding:0;list-style:none}
+.perks li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;border-top:1px solid rgba(255,255,255,.1)}
+.perks li:first-child{border-top:0}
+.perks svg{width:18px;height:18px;flex:none;color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#1B1526;font:21px Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn small{font:700 13px Lato,sans-serif;letter-spacing:0;text-transform:none;margin-left:8px;opacity:.8}
+.btn.pr{margin-bottom:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.link{display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:none;color:#fff;font:700 15px Lato,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:center}
+.credit{margin:12px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.credit .cr{display:block;font:700 16px 'Playfair Display',Georgia,serif;color:#fff}
+form label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.opt{font-weight:400;color:var(--muted)}
+form input[type=text],form input[type=email],form input[type=tel]{width:100%;font:16px Lato,sans-serif;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.06);color:#fff}
+form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;font-size:15px!important;margin:12px 0 0!important}
+.chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#F2B84B}
+.err{margin:10px 0 0;font-size:14px;color:#FFB4C4}
+.err:empty{display:none}
+form .btn{margin-top:16px}
+.fine2{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+.snd:focus-visible,.btn:focus-visible,.link:focus-visible,.more:focus-visible,#gl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (max-height:720px){.score{font-size:24px}.chip{width:24px;height:24px}.app{gap:6px}}
+@media (prefers-reduced-motion:reduce){.reveal,.ov{transition:none}.chip.pop{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <p class="cred">Listing courtesy of Tony Acosta</p>
+      <p class="by">Shared by <span class="kj">Kelsie Jimenez</span>, <span class="nw">The Perry Group | Real Broker LLC</span></p>
+    </div>
+    <button class="snd" id="snd" type="button" aria-label="Turn sound off" aria-pressed="true"></button>
+  </header>
+  <div class="hud">
+    <div class="score"><small>SCORE</small><span id="score">0</span></div>
+    <div class="chips" id="chips" aria-label="Spots found"></div>
+    <div><div class="balls" id="balls" aria-label="Balls left"></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <p class="loading" id="loading">Warming up the table</p>
+    <canvas id="gl" tabindex="0" aria-label="Pinball table. Press and hold to pull the plunger, let go to launch. Keyboard: hold Space."></canvas>
+    <div class="power" id="power"><i id="powerFill"></i></div>
+    <div class="reveal" id="reveal" role="status"></div>
+  </div>
+  <div class="hint" aria-live="polite"><span class="pill" id="hint">Hold to pull the plunger, let go to launch</span><button class="more" id="more" type="button" hidden>Get the video tour</button></div>
+</div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './lib/RoundedBoxGeometry.js';
+{
+/* ---------- listing content ---------- */
+const FORM = 'https://formspree.io/f/xeedogdp';
+const LIVE = /kelsiejimenez\.com$/.test(location.hostname);
+const LISTING = '1385 E 500 S, Spanish Fork (MLS 2201194)';
+const MLS_URL = 'https://www.utahrealestate.com/2201194';
+const TOUR_URL = '';
+const KEY = 'kjPin2201194';
+const PRICE = 450000, PRICE_OPTS = [399900, 450000, 519900];
+const BUYDOWN_FINE = 'Lender-paid 1/0 buydown: payments based on a rate 1% lower for the first year. Intercap covers the cost of the temporary buydown. Years 2 to 30 return to your fixed rate. Alli Bills, Loan Officer, NMLS#305235, (801) 361-3740, alli@intercaplending.com. Intercap Lending NMLS#190465, Equal Housing Lender, 910 E 6600 S, SLC, UT 84121. Terms and conditions apply. Not all borrowers will qualify. Refinance requirements must be met.';
+const FEAT = {
+  rv:      {t: 'Room to park an RV', f: 'Paying $100 a month for RV storage? That’s $1,200 a year back.', img: 'img/rv.jpg', sq: 'img/s_rv.jpg'},
+  views:   {t: 'Views of the mountains', f: 'Step outside and the peaks fill the skyline.', img: 'img/views.jpg', sq: 'img/s_views.jpg'},
+  kitchen: {t: 'An updated kitchen', f: 'Granite countertops and stainless appliances.', img: 'img/kitchen.jpg', sq: 'img/s_kitchen.jpg'},
+  gazebo:  {t: 'A backyard gazebo', f: 'Shade for lazy summer afternoons.', img: 'img/gazebo.jpg', sq: 'img/s_gazebo.jpg'},
+  yard:    {t: 'A fully fenced yard', f: 'Almost a fifth of an acre, plus a garden and a shed.', img: 'img/yard.jpg', sq: 'img/s_yard.jpg'}
+};
+const FKEYS = Object.keys(FEAT);
+const GHOST = {
+  offer: {t: 'You waited to make an offer.', f: 'Another buyer wrote one first. That ball is done.'}
+};
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), canvas = $('#gl'), hintEl = $('#hint'), moreBtn = $('#more'), revealEl = $('#reveal'), ov = $('#ov'), sheet = $('#sheet'), snd = $('#snd');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = {balls: 7, got: [], unlocked: false, phase: 'intro', score: 0};
+try { if (localStorage.getItem(KEY) === '1') S.unlocked = true; } catch (e) {}
+const track = (n, p) => { try { if (window.gtag) window.gtag('event', n, Object.assign({game: 'pinball', listing: '2201194'}, p || {})); } catch (e) {} };
+
+/* ---------- sound ---------- */
+let AC = null, muted = false;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === 'suspended') AC.resume().catch(() => {}); return AC; }
+function tone(f, d, type, p, delay, f2) { const c = ac(); if (!c || muted) return; const t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(p, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05); }
+function noise(d, p, ft, fr) { const c = ac(); if (!c || muted) return; const t = c.currentTime, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1; const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = ft; f.frequency.value = fr; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(p, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t + d + .05); }
+let lastHit = 0;
+const sfx = {
+  bump() { tone(523 + Math.random() * 80, .12, 'square', .07, 0, 1046); noise(.05, .1, 'highpass', 3000); },
+  post() { const n = performance.now(); if (n - lastHit < 40) return; lastHit = n; tone(1800 + Math.random() * 600, .05, 'triangle', .05); },
+  wall() { const n = performance.now(); if (n - lastHit < 60) return; lastHit = n; noise(.03, .05, 'bandpass', 1400); },
+  launch() { noise(.25, .18, 'lowpass', 900); tone(140, .25, 'sine', .2, 0, 320); },
+  pull() { tone(90, .05, 'square', .03); },
+  saucer() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, .2, 'square', .05, i * .06)); },
+  ghost() { tone(392, .3, 'triangle', .1, 0, 370); tone(349, .3, 'triangle', .1, .3, 330); tone(294, .7, 'triangle', .1, .6, 200); },
+  slot() { [659, 880, 1319].forEach((f, i) => tone(f, .2, 'triangle', .09, i * .07)); },
+  win() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, .25, 'square', .05, i * .08)); },
+  click() { tone(900, .04, 'square', .03); },
+  drop() { [0, .12, .24].forEach(d => tone(2349, .12, 'triangle', .08, d)); }
+};
+const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+function drawSnd() { snd.innerHTML = muted ? ICON_OFF : ICON_ON; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off'); }
+snd.addEventListener('click', () => { muted = !muted; ac(); drawSnd(); }); drawSnd();
+
+/* ---------- HUD ---------- */
+$('#chips').innerHTML = FKEYS.map(k => '<span class="chip" data-k="' + k + '" title="' + FEAT[k].t + '" style="background-image:url(' + FEAT[k].sq + ')"></span>').join('');
+let shownScore = 0;
+function hud(pop) {
+  document.querySelectorAll('.chip').forEach(c => { c.classList.toggle('got', S.got.includes(c.dataset.k)); if (pop === c.dataset.k) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } });
+  $('#balls').innerHTML = '<i></i>'.repeat(Math.max(0, Math.min(S.balls, 10)));
+  $('#balls').setAttribute('aria-label', S.balls + (S.balls === 1 ? ' ball' : ' balls') + ' left');
+}
+function addScore(n) { S.score += n; }
+function setHint(main, sub, more) { hintEl.textContent = main; if (sub) { const s = document.createElement('small'); s.textContent = sub; hintEl.append(s); } moreBtn.hidden = !more; }
+const ballWord = n => n + (n === 1 ? ' ball' : ' balls');
+let revT = 0;
+function reveal(kind, key, isNew, tag) {
+  let html;
+  if (kind === 'feat') { const f = FEAT[key]; html = (tag ? '<span class="tag">' + tag + '</span>' : isNew ? '<span class="tag">NEW SPOT +2,500</span>' : '<span class="tag">+1,000</span>') + '<img src="' + f.img + '" alt=""><h3>' + f.t.toUpperCase() + '</h3><p>' + f.f + '</p>'; }
+  else if (kind === 'ghost') { const g = GHOST[key]; html = '<span class="tag bad">DRAIN</span><div class="panel ghost">YOU LOSE</div><h3>' + g.t.toUpperCase() + '</h3><p>' + g.f + '</p>'; }
+  else { html = '<span class="tag">BONUS +5,000</span><div class="panel gold">1/0 BUYDOWN</div><h3>LENDER-PAID 1/0 BUYDOWN</h3><p>Payments based on a rate 1% lower for the first year, and Intercap covers the cost.</p><p class="fine">' + BUYDOWN_FINE + '</p>'; }
+  revealEl.innerHTML = html; revealEl.classList.add('on'); clearTimeout(revT);
+  revT = setTimeout(() => revealEl.classList.remove('on'), kind === 'bonus' ? 5200 : 2600);
+}
+revealEl.addEventListener('click', () => revealEl.classList.remove('on'));
+
+/* ---------- table geometry (x 0..10, y 0..20) ---------- */
+const R = 0.27, GRAV = 13;
+const walls = [];
+const seg = (x1, y1, x2, y2, o) => walls.push(Object.assign({x1, y1, x2, y2, e: 0.45}, o || {}));
+const AC_X = 5, AC_Y = 15.1, AC_R = 4.7;
+seg(0.3, 0.3, 0.3, AC_Y);
+for (let i = 0; i < 28; i++) { const a0 = Math.PI - i / 28 * Math.PI, a1 = Math.PI - (i + 1) / 28 * Math.PI; seg(AC_X + AC_R * Math.cos(a0), AC_Y + AC_R * Math.sin(a0), AC_X + AC_R * Math.cos(a1), AC_Y + AC_R * Math.sin(a1), {e: 0.2, arc: true}); }
+seg(9.7, AC_Y, 9.7, 0.3);
+seg(8.9, 0.3, 8.9, 13.9, {lane: true});
+seg(8.9, 13.9, 9.7, 14.7, {oneWay: true});
+seg(0.3, 0.3, 9.7, 0.3, {floor: true});
+seg(0.3, 3.9, 1.0, 3.0, {sling: true}); seg(8.9, 3.9, 8.2, 3.0, {sling: true});
+/* top-left kicker: turns balls coming off the arc into the bumpers */
+seg(0.3, 13.9, 1.25, 12.7, {kicker: true, e: 0.6});
+const SLOT_TOP = 2.2, SLOT_L = 0.3, SLOT_R = 8.9, NSLOT = 5, SLOT_W = (SLOT_R - SLOT_L) / NSLOT;
+const SLOTS = ['kitchen', 'gazebo', 'price', 'yard', 'buydown'];
+const divX = []; for (let i = 1; i < NSLOT; i++) { const x = SLOT_L + i * SLOT_W; divX.push(x); seg(x, 0.3, x, SLOT_TOP); }
+const bumpers = [{x: 3.0, y: 13.0}, {x: 6.2, y: 13.4}, {x: 4.6, y: 11.2}].map(b => Object.assign(b, {r: 0.55, hit: 0}));
+const posts = [[1.3, 11.6], [7.9, 11.2], [2.6, 7.7], [6.8, 7.9], [4.6, 8.6], [1.4, 6.0], [7.9, 6.2], [4.6, 4.3], [2.0, 3.4], [6.9, 3.4]].map(p => ({x: p[0], y: p[1], r: 0.17, hit: 0}));
+divX.forEach(x => posts.push({x, y: SLOT_TOP, r: 0.1, hit: 0, cap: true}));
+const holes = [
+  {x: 2.2, y: 9.6, kind: 'feat', key: 'rv', label: 'RV|PARKING', kick: [3.2, 9]},
+  {x: 7.8, y: 9.4, kind: 'feat', key: 'views', label: 'MOUNTAIN|VIEWS', kick: [-3.2, 9]},
+  {x: 4.6, y: 5.8, kind: 'ghost', key: 'offer', label: 'WAITED|TO OFFER'}
+].map(h => Object.assign(h, {r: 0.44, glow: 0, cool: 0}));
+const ball = {x: 9.3, y: 1.0, vx: 0, vy: 0, st: 'ready', pull: 0, held: null, heldT: 0, t: 0};
+
+/* ---------- physics ---------- */
+function collideCircle(o, kickMin, e) {
+  const dx = ball.x - o.x, dy = ball.y - o.y, d = Math.hypot(dx, dy), m = R + o.r;
+  if (d >= m || d < 1e-6) return false;
+  const nx = dx / d, ny = dy / d; ball.x = o.x + nx * m; ball.y = o.y + ny * m;
+  const vn = ball.vx * nx + ball.vy * ny;
+  if (vn < 0) {
+    ball.vx -= (1 + e) * vn * nx; ball.vy -= (1 + e) * vn * ny;
+    if (kickMin) { const sp = ball.vx * nx + ball.vy * ny; if (sp < kickMin) { ball.vx += nx * (kickMin - sp); ball.vy += ny * (kickMin - sp); } }
+    return -vn;
+  }
+  return false;
+}
+function physics(dt) {
+  if (ball.st === 'pull' || ball.st === 'ready') { ball.x = 9.3; ball.y = 1.0 + R - ball.pull * 0.6; return; }
+  if (ball.st === 'held') { ball.heldT -= dt; ball.x += (ball.held.x - ball.x) * 0.3; ball.y += (ball.held.y - ball.y) * 0.3; if (ball.heldT <= 0) kickOut(); return; }
+  if (ball.st !== 'play') return;
+  ball.t += dt;
+  ball.vy -= GRAV * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+  const sp = Math.hypot(ball.vx, ball.vy); if (sp > 30) { ball.vx *= 30 / sp; ball.vy *= 30 / sp; }
+  for (const w of walls) {
+    if (w.oneWay && ball.vy > 0) continue;
+    const abx = w.x2 - w.x1, aby = w.y2 - w.y1, t = Math.max(0, Math.min(1, ((ball.x - w.x1) * abx + (ball.y - w.y1) * aby) / (abx * abx + aby * aby)));
+    const cx = w.x1 + abx * t, cy = w.y1 + aby * t, dx = ball.x - cx, dy = ball.y - cy, d = Math.hypot(dx, dy);
+    if (d < R && d > 1e-6) {
+      const nx = dx / d, ny = dy / d; ball.x = cx + nx * R; ball.y = cy + ny * R;
+      const vn = ball.vx * nx + ball.vy * ny;
+      if (vn < 0) {
+        const e = w.floor ? 0.25 : w.e;
+        ball.vx -= (1 + e) * vn * nx; ball.vy -= (1 + e) * vn * ny;
+        if (w.kicker && -vn > 1.5) { ball.vx += nx * 5; ball.vy += ny * 5; addScore(50); sfx.bump(); }
+        else if (w.sling && -vn > 2) { ball.vx += nx * 6; ball.vy += ny * 6; addScore(50); sfx.bump(); slingFlash = 1; }
+        else if (-vn > 3 && !w.arc) sfx.wall();
+        if (w.floor) { ball.vx *= 0.92; }
+      }
+    }
+  }
+  for (const b of bumpers) { const v = collideCircle(b, 11, 0.9); if (v) { b.hit = 1; addScore(100); sfx.bump(); buzz(8); } }
+  for (const p of posts) { const v = collideCircle(p, 0, 0.6); if (v && v > 1.5) { p.hit = 1; addScore(10); sfx.post(); } }
+  for (const h of holes) {
+    if (h.cool > 0) { h.cool -= dt; continue; }
+    const d = Math.hypot(ball.x - h.x, ball.y - h.y), s = Math.hypot(ball.vx, ball.vy);
+    const good = h.kind === 'feat';
+    if (d < (good ? 0.34 : 0.26) && s < (good ? 15 : 11)) { capture(h); return; }
+    if (good && d < 0.8 && s < 12) { ball.vx += (h.x - ball.x) * 30 * dt; ball.vy += (h.y - ball.y) * 30 * dt; }
+  }
+  if (ball.x > 8.9 && ball.y < 1.0 + R + 0.15 && Math.abs(ball.vy) < 1.5) { ball.st = 'ready'; ball.pull = 0; ball.vx = ball.vy = 0; setHint('Not enough power. Pull harder', null); return; }
+  if (ball.y < SLOT_TOP - 0.2 && ball.x < 8.9 && ball.y <= 0.3 + R + 0.02 && Math.abs(ball.vy) < 0.4 && Math.abs(ball.vx) < 0.6) landSlot();
+  if (ball.t > 25 && sp < 0.5) { ball.vx += (Math.random() - .5) * 5; ball.vy += 4; }
+}
+let slingFlash = 0;
+function capture(h) {
+  ball.vx = ball.vy = 0; h.glow = 1;
+  if (h.kind === 'feat') {
+    ball.st = 'held'; ball.held = h; ball.heldT = 1.4;
+    const isNew = !S.got.includes(h.key); if (isNew) S.got.push(h.key);
+    addScore(isNew ? 2500 : 1000); sfx.saucer(); buzz([15, 30, 15]); hud(isNew ? h.key : null); reveal('feat', h.key, isNew);
+    track('pin_feature', {spot: h.key, new_spot: isNew});
+  } else {
+    ball.st = 'gone'; ball.held = h; sfx.ghost(); buzz(90); reveal('ghost', h.key); track('pin_drain', {hole: h.key});
+    setTimeout(endBall, 1600);
+  }
+}
+function kickOut() { const h = ball.held; ball.st = 'play'; ball.vx = h.kick[0] + (Math.random() - .5); ball.vy = h.kick[1]; h.cool = 0.6; ball.held = null; sfx.bump(); }
+function landSlot() {
+  const i = Math.max(0, Math.min(NSLOT - 1, Math.floor((ball.x - SLOT_L) / SLOT_W))), k = SLOTS[i];
+  ball.st = 'gone'; slotGlow[i] = 1;
+  if (k === 'price' && !S.priced) { sfx.slot(); setTimeout(priceGame, 600); track('pin_slot', {slot: k}); return; }
+  if (k === 'buydown') { addScore(5000); sfx.win(); reveal('bonus'); }
+  else {
+    /* a repeat (or the price slot after you already guessed) lights the next spot you haven't found yet */
+    let show = k, isNew = k !== 'price' && !S.got.includes(k), tag = null;
+    if (!isNew) { const nx = FKEYS.find(f => !S.got.includes(f)); if (nx) { show = nx; isNew = true; tag = k === 'price' ? 'PRICE SLOT = BONUS SPOT' : 'REPEAT = BONUS SPOT'; } else if (k === 'price') show = null; }
+    if (isNew) S.got.push(show); addScore(isNew ? 2500 : 500); sfx.slot(); hud(isNew ? show : null);
+    if (show) reveal('feat', show, isNew, tag); else { revealEl.innerHTML = '<span class="tag">+500</span><div class="panel gold">' + money(PRICE) + '</div><h3>STILL THE PRICE</h3><p>4 beds, 2 baths, 1,688 sq ft.</p>'; revealEl.classList.add('on'); clearTimeout(revT); revT = setTimeout(() => revealEl.classList.remove('on'), 2600); }
+  }
+  buzz([15, 30, 15]); track('pin_slot', {slot: k});
+  setTimeout(endBall, 1500);
+}
+const slotGlow = SLOTS.map(() => 0);
+function launch() {
+  if (ball.st !== 'pull') return;
+  const p = ball.pull; ball.st = "play"; ball.vx = (Math.random() - .5) * 0.3; ball.vy = 12 + 18 * p + (Math.random() - .5) * 0.4; ball.t = 0; ball.pull = 0;
+  $('#power').classList.remove('on'); sfx.launch(); buzz(25); setHint('Go go go!'); track('pin_launch', {power: Math.round(p * 100)});
+}
+function endBall() {
+  if (S.got.length >= FKEYS.length && !S.complete) { S.complete = true; done(); return; }
+  nextBall();
+}
+function nextBall() {
+  if (S.balls > 0) { S.balls--; hud(); Object.assign(ball, {st: 'ready', x: 9.3, y: 1.0, vx: 0, vy: 0, pull: 0, held: null}); S.phase = 'play'; setHint('Hold to pull the plunger, let go to launch', ballWord(S.balls) + ' left after this'); }
+  else { S.phase = 'out'; ball.st = 'none'; moreBtn.textContent = S.unlocked ? 'Reload 3 balls' : 'Get the video tour'; setHint('Out of balls', null, true); }
+}
+
+/* ---------- input ---------- */
+let pulling = false, pullT0 = 0;
+function startPull() { if (ball.st !== 'ready' || S.phase !== 'play') { if (S.phase === 'out') moreBtn.animate([{transform: 'scale(1)'}, {transform: 'scale(1.08)'}, {transform: 'scale(1)'}], {duration: 320}); return; } pulling = true; ball.st = 'pull'; pullT0 = performance.now(); $('#power').classList.add('on'); sfx.pull(); }
+function endPull() { if (!pulling) return; pulling = false; launch(); }
+canvas.addEventListener('pointerdown', e => { ac(); canvas.setPointerCapture(e.pointerId); startPull(); });
+canvas.addEventListener('pointerup', endPull); canvas.addEventListener('pointercancel', endPull);
+canvas.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); ac(); if (S.phase === 'out') moreAction(); else startPull(); } });
+canvas.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); endPull(); } });
+if (!LIVE) window.__pin = {S, ball, launchWith: p => { if (ball.st === 'ready' && S.phase === 'play') { ball.st = 'pull'; ball.pull = p; launch(); } }};
+
+/* ---------- 3D scene ---------- */
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'}); } catch (e) { renderer = null; }
+if (!renderer) { $('#loading').textContent = 'This browser can’t show the 3D table, but you can still get the video tour.'; setHint('3D not supported here', null, true); S.phase = 'out'; }
+else {
+$('#loading').remove();
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.8;
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+const key = new THREE.DirectionalLight(0xFFF1E6, 1.1); key.position.set(-6, -4, 22); key.target.position.set(0, 0, 0); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -8, right: 8, top: 12, bottom: -12, near: 5, far: 50}); key.shadow.bias = -0.0005;
+scene.add(key, key.target, new THREE.HemisphereLight(0xD8CCFF, 0x332244, 0.25));
+const tx = x => x - 5, ty = y => y - 10;
+const T = new THREE.Group(); scene.add(T);
+function mesh(geo, mat, x, y, z, cast) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast !== false; m.receiveShadow = true; T.add(m); return m; }
+
+/* playfield art */
+const PF = document.createElement('canvas'); PF.width = 1024; PF.height = 2048; const g = PF.getContext('2d');
+const px = x => x / 10 * 1024, py = y => (20 - y) / 20 * 2048;
+function paintPF() {
+  const sky = g.createLinearGradient(0, 0, 0, 2048);
+  sky.addColorStop(0, '#191635'); sky.addColorStop(.35, '#3A2C6E'); sky.addColorStop(.6, '#8B3D86'); sky.addColorStop(.78, '#D9607C'); sky.addColorStop(.9, '#F29A55'); sky.addColorStop(1, '#F6B861');
+  g.fillStyle = sky; g.fillRect(0, 0, 1024, 2048);
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 220; i++) { const x = r() * 1024, y = r() * 900; g.fillStyle = 'rgba(255,255,255,' + (0.25 + r() * .6) + ')'; g.beginPath(); g.arc(x, y, .8 + r() * 1.8, 0, Math.PI * 2); g.fill(); }
+  const ridge = (base, amp, col, peaks) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, 2048); for (let x = 0; x <= 1024; x += 16) { let y = base - r() * amp; for (const p of peaks) { const k = Math.max(0, 1 - Math.abs(x - p[0]) / p[1]); y -= p[2] * k * k * (3 - 2 * k); } g.lineTo(x, y); } g.lineTo(1024, 2048); g.closePath(); g.fill(); };
+  ridge(1500, 10, 'rgba(70,40,100,.85)', [[200, 260, 260], [560, 300, 340], [900, 220, 210]]);
+  ridge(1640, 8, 'rgba(45,26,70,.95)', [[120, 200, 140], [430, 240, 200], [760, 260, 230], [1000, 160, 120]]);
+  g.fillStyle = '#1C1230'; const hx = px(4.6), hb = py(2.7), hw = 300; g.beginPath(); g.moveTo(hx - hw / 2, hb); g.lineTo(hx - hw / 2, hb - 150); g.lineTo(hx - 40, hb - 230); g.lineTo(hx + 80, hb - 150); g.lineTo(hx + 80, hb - 120); g.lineTo(hx + hw / 2 + 40, hb - 120); g.lineTo(hx + hw / 2 + 40, hb); g.closePath(); g.fill();
+  g.fillStyle = '#FFC872'; g.shadowColor = '#FFB347'; g.shadowBlur = 24;
+  [[hx - 110, hb - 120, 44, 36], [hx - 40, hb - 120, 44, 36], [hx - 110, hb - 60, 44, 36], [hx + 110, hb - 90, 50, 34], [hx + 10, hb - 55, 30, 55]].forEach(w => g.fillRect(w[0], w[1], w[2], w[3]));
+  g.shadowBlur = 0;
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(px(8.9), 0, px(9.7) - px(8.9), 2048);
+  g.font = '28px Anton, Impact, sans-serif'; g.fillStyle = 'rgba(255,255,255,.55)'; g.save(); g.translate(px(9.3), py(5)); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('PULL TO LAUNCH', 0, 10); g.restore();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '92px Anton, Impact, sans-serif'; g.fillStyle = '#FFE7B3'; g.shadowColor = 'rgba(242,184,75,.8)'; g.shadowBlur = 30; g.fillText('SPANISH FORK', px(4.6), py(16.9)); g.shadowBlur = 0;
+  g.font = '40px Anton, Impact, sans-serif'; g.fillStyle = '#F6C6D8'; g.fillText('P  I  N  B  A  L  L', px(4.6), py(16.0));
+  for (const b of bumpers) { g.strokeStyle = 'rgba(255,231,179,.5)'; g.lineWidth = 6; g.beginPath(); g.arc(px(b.x), py(b.y), px(.95), 0, Math.PI * 2); g.stroke(); }
+  const arrow = (x, y, ang, col) => { g.save(); g.translate(px(x), py(y)); g.rotate(ang); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 18; g.beginPath(); g.moveTo(0, -34); g.lineTo(26, 18); g.lineTo(0, 6); g.lineTo(-26, 18); g.closePath(); g.fill(); g.restore(); g.shadowBlur = 0; };
+  for (const h of holes) {
+    const good = h.kind === 'feat';
+    g.fillStyle = good ? 'rgba(255,214,120,.25)' : 'rgba(255,255,255,.08)'; g.beginPath(); g.arc(px(h.x), py(h.y), px(.95), 0, Math.PI * 2); g.fill();
+    if (!good) { g.save(); g.beginPath(); g.arc(px(h.x), py(h.y), px(.95), 0, Math.PI * 2); g.clip(); g.strokeStyle = 'rgba(20,10,30,.55)'; g.lineWidth = 16; for (let k = -6; k < 6; k++) { g.beginPath(); g.moveTo(px(h.x) + k * 34 - 120, py(h.y) + 120); g.lineTo(px(h.x) + k * 34 + 120, py(h.y) - 120); g.stroke(); } g.restore(); }
+    g.font = '36px Anton, Impact, sans-serif'; g.lineWidth = 8; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,10,35,.8)'; g.fillStyle = good ? '#FFE7B3' : '#FFFFFF'; const lns = h.label.split('|'); lns.forEach((ln, i) => { const yy = good ? py(h.y) + px(1.2) + i * 38 : py(h.y) - px(1.15) - (lns.length - 1 - i) * 38; g.strokeText(ln, px(h.x), yy); g.fillText(ln, px(h.x), yy); });
+    if (good) { arrow(h.x, h.y - 1.9, 0, '#FFC86B'); arrow(h.x, h.y - 2.5, 0, 'rgba(255,200,107,.6)'); }
+  }
+  const labels = {kitchen: 'KITCHEN', gazebo: 'GAZEBO', price: 'THE PRICE?', yard: 'FENCED YARD', buydown: 'BUYDOWN'};
+  SLOTS.forEach((k, i) => { const cx = SLOT_L + SLOT_W * (i + .5); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(px(SLOT_L + SLOT_W * i) + 4, py(SLOT_TOP), px(SLOT_W) - 8, py(0.3) - py(SLOT_TOP)); g.font = '30px Anton, Impact, sans-serif'; g.fillStyle = (k === 'price' || k === 'buydown') ? '#FFC86B' : '#FFFFFF'; g.lineWidth = 7; g.strokeStyle = 'rgba(20,10,35,.8)'; g.strokeText(labels[k], px(cx), py(2.47)); g.fillText(labels[k], px(cx), py(2.47)); });
+}
+paintPF();
+const pfTex = new THREE.CanvasTexture(PF); pfTex.colorSpace = THREE.SRGBColorSpace; pfTex.anisotropy = 8;
+mesh(new THREE.PlaneGeometry(10, 20), new THREE.MeshPhysicalMaterial({map: pfTex, roughness: 0.6, envMapIntensity: 0.25, clearcoat: 0, emissive: 0xFFFFFF, emissiveMap: pfTex, emissiveIntensity: 0.32}), 0, 0, 0, false);
+
+/* materials */
+const M = {
+  chrome: new THREE.MeshPhysicalMaterial({color: 0xF4F6F8, metalness: 1, roughness: 0.08, clearcoat: 1}),
+  rail: new THREE.MeshPhysicalMaterial({color: 0xDDE2E8, metalness: 1, roughness: 0.18}),
+  rubber: new THREE.MeshStandardMaterial({color: 0xF7F3EE, roughness: 0.6}),
+  wood: new THREE.MeshPhysicalMaterial({color: 0x2A1B14, roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.1}),
+  black: new THREE.MeshStandardMaterial({color: 0x050308, roughness: 0.9}),
+  plastic: new THREE.MeshPhysicalMaterial({color: 0xFFFFFF, roughness: 0.1, transmission: 0, transparent: true, opacity: 0.9, clearcoat: 1})
+};
+/* cabinet walls */
+mesh(new RoundedBoxGeometry(0.7, 21.4, 1.4, 3, 0.15), M.wood, tx(-0.05), 0.1, 0.5);
+mesh(new RoundedBoxGeometry(0.7, 21.4, 1.4, 3, 0.15), M.wood, tx(10.05), 0.1, 0.5);
+mesh(new RoundedBoxGeometry(11.4, 0.7, 1.4, 3, 0.15), M.wood, 0, ty(20.45), 0.5);
+mesh(new RoundedBoxGeometry(11.4, 1.0, 1.6, 3, 0.15), M.wood, 0, ty(-0.35), 0.55);
+for (const x of [-0.05, 10.05]) { const r = mesh(new THREE.CylinderGeometry(0.09, 0.09, 21, 16), M.rail, tx(x), 0.1, 1.25); }
+/* wall rails from segments */
+for (const w of walls) {
+  if (w.floor) continue;
+  const len = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), m = mesh(new THREE.BoxGeometry(len + 0.06, w.kicker ? 0.14 : 0.09, 0.42), w.sling || w.kicker ? M.rubber : M.rail, tx((w.x1 + w.x2) / 2), ty((w.y1 + w.y2) / 2), 0.21);
+  m.rotation.z = Math.atan2(w.y2 - w.y1, w.x2 - w.x1);
+}
+/* glow sprites */
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'); const rg = q.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.25, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = rg; q.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+function glow(x, y, z, s, color) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.5})); sp.position.set(x, y, z); sp.scale.set(s, s, 1); T.add(sp); return sp; }
+/* bumpers */
+const bumperParts = bumpers.map(b => {
+  const base = mesh(new THREE.CylinderGeometry(b.r * 0.95, b.r, 0.36, 40), M.rubber, tx(b.x), ty(b.y), 0.18); base.rotation.x = Math.PI / 2;
+  const capMat = new THREE.MeshPhysicalMaterial({color: 0xD9457A, roughness: 0.2, clearcoat: 0.6, envMapIntensity: 0.5, emissive: 0xE0628F, emissiveIntensity: 0.45});
+  const cap = mesh(new THREE.CylinderGeometry(b.r * 0.85, b.r * 0.7, 0.22, 40), capMat, tx(b.x), ty(b.y), 0.47); cap.rotation.x = Math.PI / 2;
+  const ring = mesh(new THREE.TorusGeometry(b.r * 0.92, 0.05, 12, 40), M.chrome, tx(b.x), ty(b.y), 0.36);
+  const gl = glow(tx(b.x), ty(b.y), 0.7, 2.6, 0xFF7FB0);
+  return {capMat, gl};
+});
+/* posts */
+const postParts = posts.map(p => {
+  const pin = mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 12), M.chrome, tx(p.x), ty(p.y), 0.25); pin.rotation.x = Math.PI / 2;
+  if (!p.cap) { const rub = mesh(new THREE.TorusGeometry(p.r - 0.03, 0.045, 10, 24), M.rubber, tx(p.x), ty(p.y), 0.14); }
+  return null;
+});
+/* slot dividers */
+divX.forEach(x => { const d = mesh(new RoundedBoxGeometry(0.1, SLOT_TOP - 0.3, 0.42, 2, 0.04), M.rail, tx(x), ty((SLOT_TOP + 0.3) / 2), 0.21); });
+/* holes */
+const holeParts = holes.map(h => {
+  const good = h.kind === 'feat';
+  const pit = mesh(new THREE.CircleGeometry(h.r * 0.95, 32), M.black, tx(h.x), ty(h.y), 0.005, false);
+  const ring = mesh(new THREE.TorusGeometry(h.r, 0.05, 12, 40), good ? M.chrome : new THREE.MeshStandardMaterial({color: 0x2B2236, metalness: .6, roughness: .4}), tx(h.x), ty(h.y), 0.03);
+  const gl = glow(tx(h.x), ty(h.y), 0.2, 2.2, good ? 0xFFC86B : 0x9B8CFF); gl.material.opacity = good ? 0.45 : 0.15;
+  return {gl, good};
+});
+/* slot photo cards */
+const loader = new THREE.TextureLoader();
+const slotParts = SLOTS.map((k, i) => {
+  const cx = SLOT_L + SLOT_W * (i + .5);
+  let mat;
+  if (FEAT[k]) { const t = loader.load(FEAT[k].sq); t.colorSpace = THREE.SRGBColorSpace; mat = new THREE.MeshStandardMaterial({map: t, roughness: 0.5, emissive: 0xFFFFFF, emissiveMap: t, emissiveIntensity: 0}); }
+  else { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const q = c.getContext('2d'); const gr = q.createLinearGradient(0, 0, 256, 256); gr.addColorStop(0, '#FBE3A4'); gr.addColorStop(.55, '#F2B84B'); gr.addColorStop(1, '#C17F22'); q.fillStyle = gr; q.fillRect(0, 0, 256, 256); q.fillStyle = '#2A1E08'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '120px Anton, Impact, sans-serif'; q.fillText(k === 'price' ? '$' : '1/0', 128, 136); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; mat = new THREE.MeshStandardMaterial({map: t, roughness: 0.4, emissive: 0xFFFFFF, emissiveMap: t, emissiveIntensity: 0}); }
+  const card = mesh(new THREE.PlaneGeometry(SLOT_W - 0.3, SLOT_W - 0.3), mat, tx(cx), ty(1.45), 0.02, false);
+  const gl = glow(tx(cx), ty(1.3), 0.3, 2.4, 0xFFE3A0); gl.material.opacity = 0;
+  return {mat, gl};
+});
+/* plunger */
+const plunger = new THREE.Group(); T.add(plunger);
+const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.2, 16), M.chrome); rod.castShadow = true; plunger.add(rod);
+const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 24), M.rubber); tip.position.y = 0.6; plunger.add(tip);
+plunger.position.set(tx(9.3), ty(0.35), 0.25);
+/* ball */
+const ballMesh = mesh(new THREE.SphereGeometry(R, 48, 32), M.chrome, 0, 0, R);
+const ballGlow = glow(0, 0, 0.05, 1.5, 0xFFFFFF); ballGlow.material.opacity = 0.35;
+/* glass */
+const glass = mesh(new THREE.PlaneGeometry(10.4, 20.6), new THREE.MeshPhysicalMaterial({color: 0xFFFFFF, roughness: 0.02, transparent: true, opacity: 0.03, clearcoat: 0.5, envMapIntensity: 0.5, depthWrite: false}), 0, 0.1, 1.0, false);
+glass.renderOrder = 3;
+
+/* camera */
+let W = 1, H = 1;
+function resize() {
+  W = stage.clientWidth || 1; H = stage.clientHeight || 1; renderer.setSize(W, H, false); camera.aspect = W / H;
+  const tilt = 0.34, dir = new THREE.Vector3(0, -Math.sin(tilt), Math.cos(tilt)), tgt = new THREE.Vector3(0, -0.2, 0.4);
+  const corners = []; for (const x of [-5.8, 5.8]) for (const y of [-11.0, 10.9]) for (const z of [0, 1.45]) corners.push(new THREE.Vector3(x, y, z));
+  const fits = D => { camera.clearViewOffset(); camera.position.copy(tgt).addScaledVector(dir, D); camera.up.set(0, 0, 1); camera.lookAt(tgt); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    let mx = 0, my = 0, mny = 9, mxy = -9; for (const c of corners) { const v = c.clone().project(camera); mx = Math.max(mx, Math.abs(v.x)); mny = Math.min(mny, v.y); mxy = Math.max(mxy, v.y); }
+    return {ok: mx <= 0.985 && mxy - mny <= 1.96, mny, mxy}; };
+  let lo = 8, hi = 120; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (fits(m).ok) hi = m; else lo = m; }
+  const f = fits(hi); /* centre vertically */ const shift = (f.mny + f.mxy) / 2;
+  camera.setViewOffset(W, H, 0, -shift * H / 2, W, H); camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+/* loop */
+let last = performance.now(), acc = 0;
+function frame(now) {
+  acc += Math.min(0.1, (now - last) / 1000); last = now;
+  if (pulling) { ball.pull = Math.min(1, (now - pullT0) / 1000); $('#powerFill').style.height = (ball.pull * 100) + '%'; }
+  while (acc >= 1 / 480) { physics(1 / 480); acc -= 1 / 480; }
+  ballMesh.position.set(tx(ball.x), ty(ball.y), R + 0.02);
+  ballGlow.position.set(tx(ball.x), ty(ball.y), 0.05);
+  ballMesh.visible = ball.st !== 'none' && !(ball.st === 'gone' && ball.held && ball.held.kind === 'ghost');
+  ballGlow.visible = ballMesh.visible;
+  ballMesh.rotation.x -= ball.vy * 0.004; ballMesh.rotation.y += ball.vx * 0.004;
+  plunger.position.y = ty(0.35) - ball.pull * 0.6;
+  bumpers.forEach((b, i) => { if (b.hit > 0) b.hit = Math.max(0, b.hit - 0.06); const p = bumperParts[i]; p.capMat.emissiveIntensity = 0.25 + b.hit * 1.4; p.gl.material.opacity = 0.25 + b.hit * 0.75; });
+  holes.forEach((h, i) => { if (h.glow > 0) h.glow = Math.max(0, h.glow - 0.012); const p = holeParts[i]; p.gl.material.opacity = (p.good ? 0.3 + 0.2 * Math.sin(now / 250 + i) : 0.12) + h.glow * 0.8; });
+  slotGlow.forEach((v, i) => { if (v > 0) slotGlow[i] = Math.max(0, v - 0.01); slotParts[i].mat.emissiveIntensity = (S.got.includes(SLOTS[i]) ? 0.22 : 0) + slotGlow[i] * 0.6; slotParts[i].gl.material.opacity = slotGlow[i] * 0.8; });
+  if (shownScore !== S.score) { shownScore += Math.ceil((S.score - shownScore) / 6); if (shownScore > S.score) shownScore = S.score; $('#score').textContent = shownScore.toLocaleString('en-US'); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('92px Anton')]).then(() => { paintPF(); pfTex.needsUpdate = true; }).catch(() => {});
+requestAnimationFrame(frame);
+}
+
+/* ---------- screens ---------- */
+function open(html) { sheet.innerHTML = html; ov.classList.add('on'); sheet.scrollTop = 0; }
+function close() { ov.classList.remove('on'); }
+const CREDIT = '<p class="credit"><span class="cr">Listing courtesy of Tony Acosta</span>Shared by <span class="kj">Kelsie Jimenez</span>, <span class="nw">The Perry Group | Real Broker LLC</span></p>';
+const PERK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>';
+function intro() {
+  open('<div class="hero"><img src="img/front.jpg" alt="Front of 1385 E 500 S at sunset"></div><div class="pad"><h1>Spanish Fork <span>Pinball</span></h1>' +
+    '<p class="lead">Launch the ball, light up this home’s best spots, and dodge the drains.</p>' +
+    '<ul class="steps"><li><b>1</b><span>Press and hold to pull the plunger. Let go to launch.</span></li><li><b>2</b><span>Gold holes and slots show off the house. Find all 5.</span></li><li><b>3</b><span>Stay out of the "Waited to offer" hole or you lose the ball.</span></li></ul>' +
+    '<button class="btn" id="play" type="button">Play <small>7 free balls</small></button>' + CREDIT + '</div>');
+  $('#play').onclick = () => { ac(); sfx.click(); close(); S.phase = 'play'; S.balls = 7; nextBall(); hud(); track('pin_start'); };
+}
+const money = n => '$' + n.toLocaleString('en-US');
+function priceGame() {
+  open('<div class="hero"><img src="img/front.jpg" alt="Front of 1385 E 500 S at sunset"></div><div class="pad"><h1>Guess the <span>price</span></h1>' +
+    '<p class="lead">4 beds, 2 baths, 1,688 sq ft on a fenced corner lot. Get it right for a bonus ball. Miss and this ball is done.</p>' +
+    PRICE_OPTS.slice().sort(() => Math.random() - .5).map(v => '<button class="btn pr" type="button" data-v="' + v + '">' + money(v) + '</button>').join('') + '</div>');
+  sheet.querySelectorAll('.pr').forEach(b => b.onclick = () => priceAnswer(+b.dataset.v));
+}
+function priceAnswer(v) {
+  const good = v === PRICE; S.priced = true;
+  if (good) { S.balls++; addScore(5000); sfx.win(); buzz([15, 30, 15]); } else { sfx.ghost(); buzz(80); }
+  hud(); track('pin_price_guess', {correct: good});
+  open('<div class="pad"><h2>' + (good ? 'Nailed it! +1 ball' : 'Not quite. That ball is done.') + '</h2><p class="lead">This home is listed at <b>' + money(PRICE) + '</b>.</p><p class="fine2">List price from the MLS as of December 3, 2026. Prices can change.</p><button class="btn" id="cont" type="button" style="margin-top:14px">Keep playing</button></div>');
+  $('#cont').onclick = () => { close(); endBall(); };
+}
+function showForm() {
+  track('pin_form_view');
+  open('<div class="pad"><h2>Get the video tour</h2><p class="lead">Pop in your info and Kelsie will send you:</p>' +
+    '<ul class="perks"><li>' + PERK + 'The full video walkthrough</li><li>' + PERK + 'The floor plan and open house date</li>' + (renderer ? '<li>' + PERK + 'More balls to find every spot</li>' : '') + '</ul>' +
+    '<form id="lead" novalidate>' +
+    '<label for="fn">First name</label><input type="text" id="fn" autocomplete="given-name">' +
+    '<label for="em">Email</label><input type="email" id="em" autocomplete="email" inputmode="email">' +
+    '<label for="ph">Phone <span class="opt">(optional)</span></label><input type="tel" id="ph" autocomplete="tel" inputmode="tel">' +
+    '<label class="chk"><input type="checkbox" id="sh"> I’d like a private showing</label>' +
+    '<label class="chk"><input type="checkbox" id="bd"> Connect me with Alli at Intercap about the 1/0 buydown</label>' +
+    '<label class="chk"><input type="checkbox" id="tx"> It’s OK to text me about this home. Reply STOP anytime.</label>' +
+    '<p class="err" id="err" role="alert"></p><button class="btn" id="send" type="submit">Send me the video tour</button></form>' +
+    '<button class="link" id="back" type="button">' + (renderer ? 'Back to the table' : 'Close') + '</button>' + CREDIT + '</div>');
+  $('#back').onclick = () => close();
+  $('#lead').addEventListener('submit', submit);
+}
+function submit(e) {
+  e.preventDefault();
+  const fn = $('#fn').value.trim(), em = $('#em').value.trim(), ph = $('#ph').value.trim(), err = $('#err'), btn = $('#send');
+  if (!fn) { err.textContent = 'Add your first name so Kelsie knows who to send it to.'; $('#fn').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'That email doesn’t look quite right.'; $('#em').focus(); return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending';
+  const wants = ['video tour', $('#sh').checked && 'private showing', $('#bd').checked && 'Intercap 1/0 buydown intro'].filter(Boolean).join(', ');
+  fetch(FORM, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json'},
+    body: new URLSearchParams({firstName: fn, email: em, phone: ph, wants, okToText: $('#tx').checked ? 'yes' : 'no', listing: LISTING, listingAgent: 'Tony Acosta', source: 'Pinball game', spotsFound: S.got.length + ' of 5', score: String(S.score), _subject: 'Pinball lead: 1385 E 500 S'}).toString()
+  }).then(r => {
+    if (r.ok) { track('generate_lead', {method: 'pinball'}); thanks(true); }
+    else { btn.disabled = false; btn.textContent = 'Send me the video tour'; err.textContent = 'Something went wrong on our end. Please try again in a minute.'; }
+  }).catch(() => {
+    btn.disabled = false; btn.textContent = 'Send me the video tour';
+    if (LIVE) { err.textContent = 'That didn’t go through. Check your connection and try again.'; return; }
+    err.innerHTML = 'This preview can’t send forms from inside Claude. On the live page, this goes straight to your Formspree inbox. <button class="link" id="fake" type="button">Test the bonus balls anyway</button>';
+    $('#fake').onclick = () => thanks(false);
+  });
+}
+function thanks(sent) {
+  S.unlocked = true; if (sent) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  const watch = sent && TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour now</a>' : '';
+  open('<div class="pad"><h2>' + (sent ? 'You’re in!' : 'Preview: bonus balls') + '</h2><p class="lead">' + (sent ? 'Kelsie will send the video tour, the floor plan, and the open house date.' + (renderer ? ' You get 3 more balls now, and you can reload any time until you find every spot.' : '') : 'Nothing was sent. Here are 3 balls so you can test the rest of the game.') + '</p>' +
+    watch + '<button class="' + (watch ? 'link' : 'btn') + '" id="back2" type="button">' + (renderer ? 'Back to the table' : 'Close') + '</button></div>');
+  $('#back2').onclick = () => { close(); if (renderer) setTimeout(reload, 250); };
+}
+function reload() { S.balls += 3; sfx.drop(); hud(); if (S.phase === 'out') { S.phase = 'play'; nextBall(); } track('pin_reload'); }
+function moreAction() { if (S.unlocked) reload(); else showForm(); }
+moreBtn.addEventListener('click', () => { ac(); moreAction(); });
+function done() {
+  S.phase = 'done'; sfx.win(); buzz([20, 40, 20, 40, 60]); track('pin_complete');
+  const finale = TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour</a>' : (S.unlocked ? '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>' : '<button class="btn" id="tour" type="button">Get the video tour</button>');
+  open('<div class="hero"><img src="img/yard.jpg" alt="Fenced backyard"></div><div class="pad"><h1>Table <span>cleared!</span></h1><p class="lead">You found all 5: RV parking, the mountain views, the kitchen, the gazebo, and the fenced yard. Final score ' + S.score.toLocaleString('en-US') + '. Want to see it in person?</p>' + finale +
+    '<button class="link" id="back3" type="button">Keep playing</button>' + CREDIT + '</div>');
+  const t = $('#tour'); if (t) t.onclick = showForm;
+  $('#back3').onclick = () => { close(); nextBall(); };
+}
+hud(); intro();
+}
+</script>
+</body>
+</html>
