@@ -109,6 +109,7 @@ form .btn{margin-top:16px}
 .snd:focus-visible,.btn:focus-visible,.link:focus-visible,.more:focus-visible,#gl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (max-height:720px){.score{font-size:24px}.chip{width:24px;height:24px}.app{gap:6px}}
 @media (prefers-reduced-motion:reduce){.reveal,.ov{transition:none}.chip.pop{animation:none}}
+a.link{display:flex;align-items:center;justify-content:center}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
@@ -146,7 +147,7 @@ const FORM = 'https://formspree.io/f/xeedogdp';
 const LIVE = /kelsiejimenez\.com$/.test(location.hostname);
 const LISTING = '1385 E 500 S, Spanish Fork (MLS 2201194)';
 const MLS_URL = 'https://www.utahrealestate.com/2201194';
-const TOUR_URL = '';
+const TOUR_URL = 'https://www.zillow.com/view-imx/63c5ec7d-c4c4-4488-a174-19c104031e94?setAttribution=mls&wl=true&initialViewType=pano';
 const KEY = 'kjPin2201194';
 const PRICE = 450000, PRICE_OPTS = [399900, 450000, 519900];
 const BUYDOWN_FINE = 'Lender-paid 1/0 buydown: payments based on a rate 1% lower for the first year. Intercap covers the cost of the temporary buydown. Years 2 to 30 return to your fixed rate. Alli Bills, Loan Officer, NMLS#305235, (801) 361-3740, alli@intercaplending.com. Intercap Lending NMLS#190465, Equal Housing Lender, 910 E 6600 S, SLC, UT 84121. Terms and conditions apply. Not all borrowers will qualify. Refinance requirements must be met.';
@@ -521,9 +522,9 @@ const CREDIT = '<p class="credit"><span class="cr">Listing courtesy of Tony Acos
 const PERK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>';
 function intro() {
   open('<div class="hero"><img src="img/front.jpg" alt="Front of 1385 E 500 S at sunset"></div><div class="pad"><h1>Spanish Fork <span>Pinball</span></h1>' +
-    '<p class="lead">Launch the ball, light up this home’s best spots, and dodge the drains.</p>' +
+    '<p class="lead">Launch the ball, light up this home’s best spots, and dodge the drain.</p>' +
     '<ul class="steps"><li><b>1</b><span>Press and hold to pull the plunger. Let go to launch.</span></li><li><b>2</b><span>Gold holes and slots show off the house. Find all 5.</span></li><li><b>3</b><span>Stay out of the "Waited to offer" hole or you lose the ball.</span></li></ul>' +
-    '<button class="btn" id="play" type="button">Play <small>7 free balls</small></button>' + CREDIT + '</div>');
+    '<button class="btn" id="play" type="button">Play <small>7 free balls</small></button>' + (S.unlocked && TOUR_URL ? '<a class="link tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the Zillow tour again</a>' : '') + CREDIT + '</div>');
   $('#play').onclick = () => { ac(); sfx.click(); close(); S.phase = 'play'; S.balls = 7; nextBall(); hud(); track('pin_start'); };
 }
 const money = n => '$' + n.toLocaleString('en-US');
@@ -542,8 +543,8 @@ function priceAnswer(v) {
 }
 function showForm() {
   track('pin_form_view');
-  open('<div class="pad"><h2>Get the video tour</h2><p class="lead">Pop in your info and Kelsie will send you:</p>' +
-    '<ul class="perks"><li>' + PERK + 'The full video walkthrough</li><li>' + PERK + 'The floor plan and open house date</li>' + (renderer ? '<li>' + PERK + 'More balls to find every spot</li>' : '') + '</ul>' +
+  open('<div class="pad"><h2>Get the video tour</h2><p class="lead">Pop in your info to unlock:</p>' +
+    '<ul class="perks"><li>' + PERK + 'The Zillow Showcase tour, right away: 3D walk-through, floor plan, and every photo</li><li>' + PERK + 'The open house date from Kelsie</li>' + (renderer ? '<li>' + PERK + 'More balls to find every spot</li>' : '') + '</ul>' +
     '<form id="lead" novalidate>' +
     '<label for="fn">First name</label><input type="text" id="fn" autocomplete="given-name">' +
     '<label for="em">Email</label><input type="email" id="em" autocomplete="email" inputmode="email">' +
@@ -551,7 +552,7 @@ function showForm() {
     '<label class="chk"><input type="checkbox" id="sh"> I’d like a private showing</label>' +
     '<label class="chk"><input type="checkbox" id="bd"> Connect me with Alli at Intercap about the 1/0 buydown</label>' +
     '<label class="chk"><input type="checkbox" id="tx"> It’s OK to text me about this home. Reply STOP anytime.</label>' +
-    '<p class="err" id="err" role="alert"></p><button class="btn" id="send" type="submit">Send me the video tour</button></form>' +
+    '<p class="err" id="err" role="alert"></p><button class="btn" id="send" type="submit">Unlock the video tour</button></form>' +
     '<button class="link" id="back" type="button">' + (renderer ? 'Back to the table' : 'Close') + '</button>' + CREDIT + '</div>');
   $('#back').onclick = () => close();
   $('#lead').addEventListener('submit', submit);
@@ -562,14 +563,14 @@ function submit(e) {
   if (!fn) { err.textContent = 'Add your first name so Kelsie knows who to send it to.'; $('#fn').focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'That email doesn’t look quite right.'; $('#em').focus(); return; }
   err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending';
-  const wants = ['video tour', $('#sh').checked && 'private showing', $('#bd').checked && 'Intercap 1/0 buydown intro'].filter(Boolean).join(', ');
+  const wants = ['Zillow Showcase tour', $('#sh').checked && 'private showing', $('#bd').checked && 'Intercap 1/0 buydown intro'].filter(Boolean).join(', ');
   fetch(FORM, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json'},
     body: new URLSearchParams({firstName: fn, email: em, phone: ph, wants, okToText: $('#tx').checked ? 'yes' : 'no', listing: LISTING, listingAgent: 'Tony Acosta', source: 'Pinball game', spotsFound: S.got.length + ' of 5', score: String(S.score), _subject: 'Pinball lead: 1385 E 500 S'}).toString()
   }).then(r => {
     if (r.ok) { track('generate_lead', {method: 'pinball'}); thanks(true); }
-    else { btn.disabled = false; btn.textContent = 'Send me the video tour'; err.textContent = 'Something went wrong on our end. Please try again in a minute.'; }
+    else { btn.disabled = false; btn.textContent = 'Unlock the video tour'; err.textContent = 'Something went wrong on our end. Please try again in a minute.'; }
   }).catch(() => {
-    btn.disabled = false; btn.textContent = 'Send me the video tour';
+    btn.disabled = false; btn.textContent = 'Unlock the video tour';
     if (LIVE) { err.textContent = 'That didn’t go through. Check your connection and try again.'; return; }
     err.innerHTML = 'This preview can’t send forms from inside Claude. On the live page, this goes straight to your Formspree inbox. <button class="link" id="fake" type="button">Test the bonus balls anyway</button>';
     $('#fake').onclick = () => thanks(false);
@@ -577,17 +578,18 @@ function submit(e) {
 }
 function thanks(sent) {
   S.unlocked = true; if (sent) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
-  const watch = sent && TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour now</a>' : '';
-  open('<div class="pad"><h2>' + (sent ? 'You’re in!' : 'Preview: bonus balls') + '</h2><p class="lead">' + (sent ? 'Kelsie will send the video tour, the floor plan, and the open house date.' + (renderer ? ' You get 3 more balls now, and you can reload any time until you find every spot.' : '') : 'Nothing was sent. Here are 3 balls so you can test the rest of the game.') + '</p>' +
+  const watch = TOUR_URL && (sent || !LIVE) ? '<a class="btn tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the tour now</a>' : '';
+  open('<div class="pad"><h2>' + (sent ? 'You’re in!' : 'Preview: bonus balls') + '</h2><p class="lead">' + (sent ? 'Your tour is ready. Kelsie will also send you the open house date.' + (renderer ? ' You get 3 more balls now, and you can reload any time until you find every spot.' : '') : 'Nothing was sent. The tour button works, and here are 3 balls so you can test the rest of the game.') + '</p>' +
     watch + '<button class="' + (watch ? 'link' : 'btn') + '" id="back2" type="button">' + (renderer ? 'Back to the table' : 'Close') + '</button></div>');
   $('#back2').onclick = () => { close(); if (renderer) setTimeout(reload, 250); };
 }
 function reload() { S.balls += 3; sfx.drop(); hud(); if (S.phase === 'out') { S.phase = 'play'; nextBall(); } track('pin_reload'); }
 function moreAction() { if (S.unlocked) reload(); else showForm(); }
 moreBtn.addEventListener('click', () => { ac(); moreAction(); });
+sheet.addEventListener('click', e => { if (e.target.closest && e.target.closest('a.tourlink')) track('pin_tour_open'); });
 function done() {
   S.phase = 'done'; sfx.win(); buzz([20, 40, 20, 40, 60]); track('pin_complete');
-  const finale = TOUR_URL ? '<a class="btn" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the video tour</a>' : (S.unlocked ? '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>' : '<button class="btn" id="tour" type="button">Get the video tour</button>');
+  const finale = S.unlocked && TOUR_URL ? '<a class="btn tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the tour</a>' : (S.unlocked ? '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>' : '<button class="btn" id="tour" type="button">Get the video tour</button>');
   open('<div class="hero"><img src="img/yard.jpg" alt="Fenced backyard"></div><div class="pad"><h1>Table <span>cleared!</span></h1><p class="lead">You found all 5: RV parking, the mountain views, the kitchen, the gazebo, and the fenced yard. Final score ' + S.score.toLocaleString('en-US') + '. Want to see it in person?</p>' + finale +
     '<button class="link" id="back3" type="button">Keep playing</button>' + CREDIT + '</div>');
   const t = $('#tour'); if (t) t.onclick = showForm;
