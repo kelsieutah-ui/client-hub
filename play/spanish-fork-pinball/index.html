@@ -227,7 +227,7 @@ seg(9.7, AC_Y, 9.7, 0.3);
 seg(8.9, 0.3, 8.9, 13.9, {lane: true});
 seg(8.9, 13.9, 9.7, 14.7, {oneWay: true});
 seg(0.3, 0.3, 9.7, 0.3, {floor: true});
-seg(0.3, 3.9, 1.0, 3.0, {sling: true}); seg(8.9, 3.9, 8.2, 3.0, {sling: true});
+seg(0.3, 3.9, 1.0, 3.0, {sling: true}); seg(8.9, 4.1, 7.95, 3.0, {sling: true});
 /* top-left kicker: turns balls coming off the arc into the bumpers */
 seg(0.3, 13.9, 1.25, 12.7, {kicker: true, e: 0.6});
 const SLOT_TOP = 2.2, SLOT_L = 0.3, SLOT_R = 8.9, NSLOT = 5, SLOT_W = (SLOT_R - SLOT_L) / NSLOT;
@@ -311,11 +311,12 @@ function landSlot() {
   const i = Math.max(0, Math.min(NSLOT - 1, Math.floor((ball.x - SLOT_L) / SLOT_W))), k = SLOTS[i];
   ball.st = 'gone'; slotGlow[i] = 1;
   if (k === 'price' && !S.priced) { sfx.slot(); setTimeout(priceGame, 600); track('pin_slot', {slot: k}); return; }
-  if (k === 'buydown') { addScore(5000); sfx.win(); reveal('bonus'); }
+  const nextSpot = FKEYS.find(f => !S.got.includes(f));
+  if (k === 'buydown' && (!S.buydown || !nextSpot)) { S.buydown = true; addScore(5000); sfx.win(); reveal('bonus'); }
   else {
-    /* a repeat (or the price slot after you already guessed) lights the next spot you haven't found yet */
-    let show = k, isNew = k !== 'price' && !S.got.includes(k), tag = null;
-    if (!isNew) { const nx = FKEYS.find(f => !S.got.includes(f)); if (nx) { show = nx; isNew = true; tag = k === 'price' ? 'PRICE SLOT = BONUS SPOT' : 'REPEAT = BONUS SPOT'; } else if (k === 'price') show = null; }
+    /* a repeat (or price/bonus slot after the first time) lights the next spot you haven't found yet */
+    let show = k, isNew = k !== 'price' && k !== 'buydown' && !S.got.includes(k), tag = null;
+    if (!isNew) { if (nextSpot) { show = nextSpot; isNew = true; tag = k === 'price' ? 'PRICE SLOT = BONUS SPOT' : k === 'buydown' ? 'BONUS SLOT = NEW SPOT' : 'REPEAT = BONUS SPOT'; } else if (k === 'price') show = null; }
     if (isNew) S.got.push(show); addScore(isNew ? 2500 : 500); sfx.slot(); hud(isNew ? show : null);
     if (show) reveal('feat', show, isNew, tag); else { revealEl.innerHTML = '<span class="tag">+500</span><div class="panel gold">' + money(PRICE) + '</div><h3>STILL THE PRICE</h3><p>4 beds, 2 baths, 1,688 sq ft.</p>'; revealEl.classList.add('on'); clearTimeout(revT); revT = setTimeout(() => revealEl.classList.remove('on'), 2600); }
   }
@@ -543,8 +544,8 @@ function priceAnswer(v) {
 }
 function showForm() {
   track('pin_form_view');
-  open('<div class="pad"><h2>Get the video tour</h2><p class="lead">Pop in your info to unlock:</p>' +
-    '<ul class="perks"><li>' + PERK + 'The Zillow Showcase tour, right away: 3D walk-through, floor plan, and every photo</li><li>' + PERK + 'The open house date from Kelsie</li>' + (renderer ? '<li>' + PERK + 'More balls to find every spot</li>' : '') + '</ul>' +
+  open('<div class="pad"><h2>Get the video tour</h2><p class="lead">The Zillow Showcase tour has a 3D walk-through, the floor plan, and every photo. Add your info and you also get:</p>' +
+    '<ul class="perks"><li>' + PERK + 'The open house date from Kelsie</li>' + (renderer ? '<li>' + PERK + '3 more balls to find every spot</li>' : '') + '</ul>' +
     '<form id="lead" novalidate>' +
     '<label for="fn">First name</label><input type="text" id="fn" autocomplete="given-name">' +
     '<label for="em">Email</label><input type="email" id="em" autocomplete="email" inputmode="email">' +
@@ -552,7 +553,8 @@ function showForm() {
     '<label class="chk"><input type="checkbox" id="sh"> I’d like a private showing</label>' +
     '<label class="chk"><input type="checkbox" id="bd"> Connect me with Alli at Intercap about the 1/0 buydown</label>' +
     '<label class="chk"><input type="checkbox" id="tx"> It’s OK to text me about this home. Reply STOP anytime.</label>' +
-    '<p class="err" id="err" role="alert"></p><button class="btn" id="send" type="submit">Unlock the video tour</button></form>' +
+    '<p class="err" id="err" role="alert"></p><button class="btn" id="send" type="submit">Send it and watch the tour</button></form>' +
+    (TOUR_URL ? '<a class="link tourlink" id="skip" href="' + TOUR_URL + '" target="_blank" rel="noopener">Skip it, just show me the tour</a>' : '') +
     '<button class="link" id="back" type="button">' + (renderer ? 'Back to the table' : 'Close') + '</button>' + CREDIT + '</div>');
   $('#back').onclick = () => close();
   $('#lead').addEventListener('submit', submit);
@@ -568,9 +570,9 @@ function submit(e) {
     body: new URLSearchParams({firstName: fn, email: em, phone: ph, wants, okToText: $('#tx').checked ? 'yes' : 'no', listing: LISTING, listingAgent: 'Tony Acosta', source: 'Pinball game', spotsFound: S.got.length + ' of 5', score: String(S.score), _subject: 'Pinball lead: 1385 E 500 S'}).toString()
   }).then(r => {
     if (r.ok) { track('generate_lead', {method: 'pinball'}); thanks(true); }
-    else { btn.disabled = false; btn.textContent = 'Unlock the video tour'; err.textContent = 'Something went wrong on our end. Please try again in a minute.'; }
+    else { btn.disabled = false; btn.textContent = 'Send it and watch the tour'; err.textContent = 'Something went wrong on our end. Please try again in a minute.'; }
   }).catch(() => {
-    btn.disabled = false; btn.textContent = 'Unlock the video tour';
+    btn.disabled = false; btn.textContent = 'Send it and watch the tour';
     if (LIVE) { err.textContent = 'That didn’t go through. Check your connection and try again.'; return; }
     err.innerHTML = 'This preview can’t send forms from inside Claude. On the live page, this goes straight to your Formspree inbox. <button class="link" id="fake" type="button">Test the bonus balls anyway</button>';
     $('#fake').onclick = () => thanks(false);
@@ -579,17 +581,17 @@ function submit(e) {
 function thanks(sent) {
   S.unlocked = true; if (sent) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   const watch = TOUR_URL && (sent || !LIVE) ? '<a class="btn tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the tour now</a>' : '';
-  open('<div class="pad"><h2>' + (sent ? 'You’re in!' : 'Preview: bonus balls') + '</h2><p class="lead">' + (sent ? 'Your tour is ready. Kelsie will also send you the open house date.' + (renderer ? ' You get 3 more balls now, and you can reload any time until you find every spot.' : '') : 'Nothing was sent. The tour button works, and here are 3 balls so you can test the rest of the game.') + '</p>' +
+  open('<div class="pad"><h2>' + (sent ? 'You’re in!' : 'Preview: bonus balls') + '</h2><p class="lead">' + (sent ? 'Here’s your tour. Kelsie will also send you the open house date.' + (renderer ? ' You get 3 more balls now, and you can reload any time until you find every spot.' : '') : 'Nothing was sent. The tour button works, and here are 3 balls so you can test the rest of the game.') + '</p>' +
     watch + '<button class="' + (watch ? 'link' : 'btn') + '" id="back2" type="button">' + (renderer ? 'Back to the table' : 'Close') + '</button></div>');
   $('#back2').onclick = () => { close(); if (renderer) setTimeout(reload, 250); };
 }
 function reload() { S.balls += 3; sfx.drop(); hud(); if (S.phase === 'out') { S.phase = 'play'; nextBall(); } track('pin_reload'); }
 function moreAction() { if (S.unlocked) reload(); else showForm(); }
 moreBtn.addEventListener('click', () => { ac(); moreAction(); });
-sheet.addEventListener('click', e => { if (e.target.closest && e.target.closest('a.tourlink')) track('pin_tour_open'); });
+sheet.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.tourlink'); if (a) track('pin_tour_open', {skipped_form: a.id === 'skip' || !S.unlocked}); });
 function done() {
   S.phase = 'done'; sfx.win(); buzz([20, 40, 20, 40, 60]); track('pin_complete');
-  const finale = S.unlocked && TOUR_URL ? '<a class="btn tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the tour</a>' : (S.unlocked ? '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>' : '<button class="btn" id="tour" type="button">Get the video tour</button>');
+  const finale = TOUR_URL ? '<a class="btn tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the tour</a>' + (S.unlocked ? '' : '<button class="link" id="tour" type="button">Get the open house date</button>') : (S.unlocked ? '<a class="btn" href="' + MLS_URL + '" target="_blank" rel="noopener">See the full listing</a>' : '<button class="btn" id="tour" type="button">Get the video tour</button>');
   open('<div class="hero"><img src="img/yard.jpg" alt="Fenced backyard"></div><div class="pad"><h1>Table <span>cleared!</span></h1><p class="lead">You found all 5: RV parking, the mountain views, the kitchen, the gazebo, and the fenced yard. Final score ' + S.score.toLocaleString('en-US') + '. Want to see it in person?</p>' + finale +
     '<button class="link" id="back3" type="button">Keep playing</button>' + CREDIT + '</div>');
   const t = $('#tour'); if (t) t.onclick = showForm;
