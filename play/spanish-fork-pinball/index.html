@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15121F">
-<meta name="description" content="New listing: 1385 E 500 S, Spanish Fork. Play the game to see why it checks all the boxes. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
+<meta name="description" content="New listing: 1385 E 500 S, Spanish Fork. Reasons why this is the perfect home for you. Play to find out. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="New listing: 1385 E 500 S, Spanish Fork">
-<meta property="og:description" content="Play the game to see why it checks all the boxes. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
+<meta property="og:description" content="Reasons why this is the perfect home for you. Play to find out. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
 <meta property="og:url" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/">
-<meta property="og:image" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/share2.jpg">
+<meta property="og:image" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/share3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -525,7 +525,7 @@ const CREDIT = '<p class="credit"><span class="cr">Listing courtesy of Tony Acos
 const PERK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>';
 function intro() {
   open('<div class="hero"><img src="img/front.jpg" alt="Front of 1385 E 500 S at sunset"></div><div class="pad"><h1>New listing:<br><span>1385 E 500 S</span></h1>' +
-    '<p class="lead">Spanish Fork · 4 bed · 2 bath · 1,688 sq ft.<br>Play the game to see why it checks all the boxes…</p>' +
+    '<p class="lead">Spanish Fork · 4 bed · 2 bath · 1,688 sq ft.<br>Reasons why this is the perfect home for you… Play to find out.</p>' +
     '<ul class="steps"><li><b>1</b><span>Press and hold to pull the plunger. Let go to launch.</span></li><li><b>2</b><span>Gold holes and slots show off the house. Find all 5.</span></li><li><b>3</b><span>Stay out of the "Waited to offer" hole or you lose the ball.</span></li></ul>' +
     '<button class="btn" id="play" type="button">Play <small>7 free balls</small></button>' + (S.unlocked && TOUR_URL ? '<a class="link tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the Zillow tour again</a>' : '') + CREDIT + '</div>');
   $('#play').onclick = () => { ac(); sfx.click(); close(); S.phase = 'play'; S.balls = 7; nextBall(); hud(); track('pin_start'); };
