@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15121F">
-<meta name="description" content="Launch the ball, light up the best spots in this Spanish Fork home, and dodge the Waited to Offer hole. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
+<meta name="description" content="New listing: 1385 E 500 S, Spanish Fork. Play the game to see why it checks all the boxes. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Spanish Fork Pinball: launch the ball, find the house">
-<meta property="og:description" content="7 free balls. 5 spots to find. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
+<meta property="og:title" content="New listing: 1385 E 500 S, Spanish Fork">
+<meta property="og:description" content="Play the game to see why it checks all the boxes. Listing courtesy of Tony Acosta, The Perry Group | Real Broker LLC.">
 <meta property="og:url" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/">
-<meta property="og:image" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/share.jpg">
+<meta property="og:image" content="https://clients.kelsiejimenez.com/play/spanish-fork-pinball/share2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23C9A24A'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='24' text-anchor='middle' fill='%236F5019'%3EKJ%3C/text%3E%3C/svg%3E">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQR8LKWMLH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YQR8LKWMLH');</script>
-<title>Spanish Fork Pinball</title>
+<title>New listing: 1385 E 500 S, Spanish Fork</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&family=Tinos&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:radial-gradient(120% 80% at 50% 30%,#2A2140 0%,#15121F 60%,#0D0B14 100%);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-.app{height:100%;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:8px}
+.app{height:100%;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:8px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cred{margin:0;font:700 16px/1.2 'Playfair Display',Georgia,serif;color:#fff}
 .by{margin:2px 0 0;font-size:12.5px;line-height:1.3;color:var(--muted)}
@@ -110,6 +110,7 @@ form .btn{margin-top:16px}
 @media (max-height:720px){.score{font-size:24px}.chip{width:24px;height:24px}.app{gap:6px}}
 @media (prefers-reduced-motion:reduce){.reveal,.ov{transition:none}.chip.pop{animation:none}}
 a.link{display:flex;align-items:center;justify-content:center}
+.nl{margin:0;text-align:center;background:var(--gold);color:#1B1526;border-radius:999px;padding:6px 12px;font:900 12px/1.2 Lato,sans-serif;letter-spacing:.07em;text-transform:uppercase}.nl b{font-weight:400;letter-spacing:.03em}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
@@ -122,6 +123,7 @@ a.link{display:flex;align-items:center;justify-content:center}
     </div>
     <button class="snd" id="snd" type="button" aria-label="Turn sound off" aria-pressed="true"></button>
   </header>
+  <p class="nl">New listing <b>· 1385 E 500 S, Spanish Fork</b></p>
   <div class="hud">
     <div class="score"><small>SCORE</small><span id="score">0</span></div>
     <div class="chips" id="chips" aria-label="Spots found"></div>
@@ -522,8 +524,8 @@ function close() { ov.classList.remove('on'); }
 const CREDIT = '<p class="credit"><span class="cr">Listing courtesy of Tony Acosta</span>Shared by <span class="kj">Kelsie Jimenez</span>, <span class="nw">The Perry Group | Real Broker LLC</span></p>';
 const PERK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>';
 function intro() {
-  open('<div class="hero"><img src="img/front.jpg" alt="Front of 1385 E 500 S at sunset"></div><div class="pad"><h1>Spanish Fork <span>Pinball</span></h1>' +
-    '<p class="lead">Launch the ball, light up this home’s best spots, and dodge the drain.</p>' +
+  open('<div class="hero"><img src="img/front.jpg" alt="Front of 1385 E 500 S at sunset"></div><div class="pad"><h1>New listing:<br><span>1385 E 500 S</span></h1>' +
+    '<p class="lead">Spanish Fork · 4 bed · 2 bath · 1,688 sq ft.<br>Play the game to see why it checks all the boxes…</p>' +
     '<ul class="steps"><li><b>1</b><span>Press and hold to pull the plunger. Let go to launch.</span></li><li><b>2</b><span>Gold holes and slots show off the house. Find all 5.</span></li><li><b>3</b><span>Stay out of the "Waited to offer" hole or you lose the ball.</span></li></ul>' +
     '<button class="btn" id="play" type="button">Play <small>7 free balls</small></button>' + (S.unlocked && TOUR_URL ? '<a class="link tourlink" href="' + TOUR_URL + '" target="_blank" rel="noopener">Watch the Zillow tour again</a>' : '') + CREDIT + '</div>');
   $('#play').onclick = () => { ac(); sfx.click(); close(); S.phase = 'play'; S.balls = 7; nextBall(); hud(); track('pin_start'); };
