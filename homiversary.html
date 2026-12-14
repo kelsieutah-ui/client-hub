@@ -171,7 +171,8 @@ body.flat #gl{display:none} body.flat #ink{mix-blend-mode:normal}
 </div>
 <div id="picker" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title"><section><h2 id="picker-title">What is the occasion?</h2><p>Pick a design for this card. Everyone who opens it sees the same one, and you can change it later under How signing works.</p><div id="picker-list"></div></section></div>
 <div id="loading"><div><h1>A card for you</h1><p>Setting the scene</p><span><i></i><i></i><i></i></span></div></div>
-<script>window.__HV_MODE="view";</script><div id="hvpop" hidden><div class="hvp-card" role="dialog" aria-label="Your note"><button class="hvp-x" aria-label="Close">&times;</button><div class="hvp-label">Happy Homiversary</div><div class="hvp-text"></div></div></div>
+<script>window.__HV_MODE="view";</script><button id="hvpush" hidden><span class="hvp-heart">&#9829;</span><span>Push here</span></button>
+<div id="hvpop" hidden><div class="hvp-card" role="dialog" aria-label="Your note"><button class="hvp-x" aria-label="Close">&times;</button><div class="hvp-label">Happy Homiversary</div><div class="hvp-text"></div></div></div>
 <style>
 #hvpop{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:20px;perspective:1100px;background:rgba(6,5,12,0);transition:background .5s}
 #hvpop.on{background:rgba(6,5,12,.45)}
@@ -185,7 +186,14 @@ body.flat #gl{display:none} body.flat #ink{mix-blend-mode:normal}
 .hvp-text{font-size:clamp(24px,7vw,32px);line-height:1.3;white-space:pre-wrap;word-wrap:break-word;text-align:left}
 .hvp-text p{margin:0 0 .6em}.hvp-text p:last-child{margin:0}
 .hvp-x{position:absolute;top:6px;right:8px;width:36px;height:36px;font:400 26px/1 system-ui;color:#7a6a45;border-radius:50%}
-@media (prefers-reduced-motion:reduce){#hvpop.on .hvp-card{animation:none;opacity:1}}
+#hvpush{position:fixed;z-index:11;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  padding:14px 24px 13px 16px;border-radius:99px;background:linear-gradient(#f3d27c,#d9a441);color:#2a1606;font:400 18px/1 Limelight,Georgia,serif;letter-spacing:.08em;
+  box-shadow:0 8px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6);animation:hvpIn .5s cubic-bezier(.2,1.6,.4,1),hvpBeat 1.6s ease-in-out .6s infinite}
+#hvpush[hidden]{display:none}
+.hvp-heart{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#b3202f;color:#fdf7e8;font-size:16px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+@keyframes hvpIn{from{opacity:0;transform:translateX(-50%) scale(.4)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes hvpBeat{0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 0 rgba(243,210,124,.55)}50%{transform:translateX(-50%) scale(1.07);box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 14px rgba(243,210,124,0)}}
+@media (prefers-reduced-motion:reduce){#hvpop.on .hvp-card{animation:none;opacity:1}#hvpush{animation:none}}
 </style>
 <script>
 (function(){
@@ -200,25 +208,27 @@ body.flat #gl{display:none} body.flat #ink{mix-blend-mode:normal}
     pop.hidden=false; pop.classList.remove("on"); void pop.offsetWidth; pop.classList.add("on");
     return true;
   }
-  function hide(){ pop.classList.remove("on"); pop.hidden=true; }
+  function hide(){ pop.classList.remove("on"); pop.hidden=true; if(ready&&notes().length) push.hidden=false; }
   pop.addEventListener("click",function(e){ if(e.target===pop||e.target.classList.contains("hvp-x")) hide(); });
   window.__hvShowNote=show;
   if(window.__HV_MODE==="view"){
     document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("#b-sign"); if(b&&notes().length){ e.stopPropagation(); e.preventDefault(); show(); } },true);
   }
-  var shown=false;
+  var push=document.getElementById("hvpush"), ready=false;
+  push.addEventListener("click",function(){ push.hidden=true; show(); });
   (function watch(){
     var c=window.__card, st=c&&c.st;
     if(st){
-      if(!shown && st.target===1 && st.p>=0.36){ shown=true; setTimeout(function(){ if(window.__card.st.target===1) show(); },1100); }
-      if(st.target===0 && st.p===0) shown=false;
+      var open=st.target===1&&st.p>=1&&!(st.sign>0);
+      if(open&&!ready){ ready=true; clearTimeout(window.__hvPT); window.__hvPT=setTimeout(function(){ if(notes().length&&pop.hidden) push.hidden=false; },1800); }
+      if(!open&&ready){ ready=false; clearTimeout(window.__hvPT); push.hidden=true; }
     }
     requestAnimationFrame(watch);
   })();
 })();
 </script>
 
-<style>#how,#notice,#count{display:none!important}</style>
+<style>#how,#notice,#count,#b-sign{display:none!important}</style>
 <script>window.__HV_MODE="view";
 (function(){
   var MODE = window.__HV_MODE === "make" ? "make" : "view";
