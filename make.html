@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Make a Homiversary card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDFCFA;--ink:#1C1C1C;--muted:#5d5b55;--rule:#E8E6DF;--forest:#2B3D30;--sage:#99A189}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Times New Roman",Times,serif}
+main{max-width:560px;margin:0 auto;padding:28px 20px 60px}
+.label{font:700 11px/1 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+h1{font:500 32px/1.15 "Playfair Display",Georgia,serif;color:var(--forest);margin:10px 0 6px}
+p.sub{margin:0 0 22px;color:var(--muted)}
+label{display:block;margin:20px 0 6px;font:700 12px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+input,textarea,select{width:100%;font:18px/1.5 "Times New Roman",Times,serif;color:var(--ink);background:#fff;
+  border:1px solid #d8d5cc;border-radius:8px;padding:12px 14px}
+textarea{min-height:190px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font:700 11px/1 Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border-radius:99px;
+  border:1px solid var(--rule);background:#fff;color:var(--forest);cursor:pointer}
+.count{font:12px Lato,sans-serif;color:var(--muted);text-align:right;margin-top:4px}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0 20px}
+.go{display:flex;flex-direction:column;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  padding:16px;border-radius:8px;border:1px solid var(--forest);color:var(--forest);background:#fff;cursor:pointer}
+.btn.main{background:var(--forest);color:#fff}
+#link{font:14px/1.4 Lato,sans-serif;color:var(--muted);word-break:break-all;margin:0 0 6px}
+#ok{font:700 12px Lato,sans-serif;color:var(--forest);text-align:center;min-height:16px}
+</style>
+</head>
+<body>
+<main>
+  <span class="label">Kelsie Jimenez</span>
+  <h1>Make a Homiversary card</h1>
+  <p class="sub">Fill this in, then text the link to your client. Nothing is saved anywhere: the note lives inside the link.</p>
+
+  <div class="row">
+    <div><label for="to">Client name(s)</label><input id="to" maxlength="60" placeholder="The Smiths"></div>
+    <div><label for="y">Years in the home</label>
+      <select id="y"><option value="">Leave off</option></select></div>
+  </div>
+
+  <label for="msg">Your note</label>
+  <textarea id="msg" maxlength="700" placeholder="Type your note here"></textarea>
+  <div class="count"><span id="n">0</span> / 700</div>
+  <div class="chips" aria-label="Sample notes">
+    <button type="button" data-i="0">Warm and simple</button>
+    <button type="button" data-i="1">A little playful</button>
+    <button type="button" data-i="2">Short and sweet</button>
+  </div>
+
+  <label for="from">Signed</label>
+  <input id="from" maxlength="40" value="Kelsie">
+
+  <hr>
+  <p id="link"></p>
+  <div class="go">
+    <a class="btn main" id="sms" href="#">Text it</a>
+    <button class="btn" id="copy" type="button">Copy link</button>
+    <a class="btn" id="prev" href="#" target="_blank" rel="noopener">Preview the card</a>
+  </div>
+  <p id="ok"></p>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ysel = $("y");
+  for (var i = 1; i <= 30; i++) { var o = document.createElement("option"); o.value = i; o.textContent = i + (i === 1 ? " year" : " years"); ysel.appendChild(o); }
+
+  var samples = [
+    "Happy Homiversary! It has been so fun watching this house turn into your home. I hope this next year brings even more good memories. So grateful I got to be part of it!",
+    "Happy Homiversary! Another year of your favorite spot on the couch, your own front porch, and no landlord to call. I hope your home is treating you as well as you're treating it. Cheers to many more years!",
+    "Happy Homiversary! Home really is where the heart is, and yours is full of it. So happy for you!"
+  ];
+  document.querySelectorAll(".chips button").forEach(function(b){
+    b.addEventListener("click", function(){ $("msg").value = samples[+b.dataset.i]; update(); });
+  });
+
+  var base = new URL("./", location.href).href;
+  function url(){
+    var p = new URLSearchParams();
+    if ($("to").value.trim()) p.set("to", $("to").value.trim());
+    if ($("y").value) p.set("y", $("y").value);
+    if ($("msg").value.trim()) p.set("msg", $("msg").value.trim());
+    var f = $("from").value.trim(); if (f && f !== "Kelsie") p.set("from", f);
+    var s = p.toString();
+    return base + (s ? "?" + s : "");
+  }
+  function update(){
+    var u = url();
+    $("n").textContent = $("msg").value.length;
+    $("link").textContent = u;
+    $("prev").href = u;
+    var body = "Happy Homiversary! I made you a little card: " + u;
+    $("sms").href = "sms:?&body=" + encodeURIComponent(body);
+  }
+  ["to","y","msg","from"].forEach(function(id){ $(id).addEventListener("input", update); });
+  $("copy").addEventListener("click", function(){
+    var u = url();
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){
+      $("ok").textContent = "Link copied";
+    }).catch(function(){ window.prompt("Copy this link:", u); });
+    setTimeout(function(){ $("ok").textContent = ""; }, 2500);
+  });
+  update();
+})();
+</script>
+</body>
+</html>

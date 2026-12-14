@@ -1,146 +1,235 @@
 <!DOCTYPE html>
-<!-- deploy sync 2026-07-04-1320 -->
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex,nofollow" />
-<title>Client Hub, Kelsie Jimenez</title>
-<meta name="description" content="The private client resource for Kelsie Jimenez buyers and sellers in Utah County." />
-<link rel="canonical" href="https://clients.kelsiejimenez.com/" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>A Happy Homiversary card for you</title>
+<meta property="og:title" content="A Happy Homiversary card for you">
+<meta property="og:description" content="Tap to open your card from Kelsie.">
+<meta property="og:image" content="https://clients.kelsiejimenez.com/homiversary/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FDFCFA;--bg-warm:#F8F5EE;--sand:#F2E8D5;--ink:#1C1C1C;--ink-soft:#6E6E68;--forest:#2B3D30;--forest-2:#344A39;--bar:#1b2620;--sage:#99A189;--line:#E8E6DF;--cream:#F2E8D5;--display:"Playfair Display",Georgia,serif;--body:"Times New Roman",Times,serif;--util:"Lato",system-ui,sans-serif;--maxw:1140px;--readw:62ch;}
-*{box-sizing:border-box;}html{scroll-behavior:smooth;scroll-padding-top:80px;}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.14rem;line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px;}.read{max-width:var(--readw);}
-h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.16;margin:0;}
-p{margin:0 0 1.15em;}a{color:var(--forest);text-underline-offset:3px;}
-.label{font-family:var(--util);text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:700;color:var(--ink-soft);margin:0 0 18px;display:block;}
-section{padding:64px 0;}.band-warm{background:var(--bg-warm);}
-h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:14px;letter-spacing:.1px;}
-.lede{font-size:1.27rem;line-height:1.66;color:var(--ink);}
-.topbar{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20;}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;}
-.topbar .brand{font-family:var(--display);font-size:1.02rem;font-weight:500;color:var(--ink);text-decoration:none;}
-.topbar .brand-sub{display:block;font-family:var(--util);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px;font-weight:700;}
-.topbar nav a{margin-left:22px;font-family:var(--util);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);text-decoration:none;}
-.topbar nav a:hover,.topbar nav a.on{color:var(--forest);}
-@media (max-width:640px){.topbar nav a{margin-left:14px;font-size:.7rem;letter-spacing:.1em;}}
-.hero-slim{position:relative;min-height:44vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--forest-2);}
-.hero-slim .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
-.hero-slim .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,18,.42) 0%,rgba(18,22,18,.28) 55%,rgba(18,22,18,.55) 100%);}
-.hero-slim .hero-inner{position:relative;z-index:2;padding:60px 30px 44px;max-width:var(--maxw);margin:0 auto;color:#fff;width:100%;}
-.hero-slim .hero-eyebrow{font-family:var(--util);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.9;font-weight:700;margin-bottom:14px;display:block;color:#fff;}
-.hero-slim .hero-title{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1;margin:0;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.5);max-width:22ch;}
-.pull{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.32;color:var(--forest);max-width:26ch;margin:22px 0;}
-.panel{border-left:2px solid var(--sage);padding:6px 0 6px 30px;margin-top:16px;}
-.panel .fine{font-family:var(--util);font-size:.92rem;line-height:1.55;color:var(--ink-soft);margin:0;}
-.step{padding-top:34px;padding-bottom:10px;border-top:1px solid var(--line);}
-.step .step-num{font-family:var(--util);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:6px;}
-.step h3{font-size:clamp(1.5rem,2.8vw,1.9rem);margin-bottom:14px;line-height:1.22;}
-.step p{font-size:1.05rem;line-height:1.68;}
-.step ul,.step ol{margin:0 0 1em;padding-left:24px;}
-.step li{margin-bottom:6px;font-size:1.02rem;line-height:1.55;}
-.step h4{font-family:var(--display);font-size:1.16rem;font-weight:500;margin:20px 0 8px;color:var(--forest);}
-.step .callout{border-left:2px solid var(--sage);padding:8px 0 8px 22px;margin:14px 0;font-family:var(--util);font-size:.94rem;color:var(--ink-soft);line-height:1.6;}
-.step .warning{border-left:2px solid #c76666;padding:10px 0 10px 22px;margin:14px 0;font-family:var(--util);font-size:.9rem;color:#7a2020;line-height:1.6;background:#fef7f5;padding-right:16px;}
-.step .warning strong{color:#7a2020;}
-.step .text-line{font-family:var(--util);font-size:.9rem;color:var(--ink-soft);margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);}
-.step .text-line a{color:var(--forest);text-decoration:none;font-weight:700;}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:14px;}
-@media (max-width:720px){.paths{grid-template-columns:1fr;gap:22px;}}
-.path{padding-top:22px;border-top:2px solid var(--forest);text-decoration:none;color:inherit;display:block;}
-.path h3{font-size:1.42rem;margin-bottom:10px;}
-.path p{font-size:1.02rem;line-height:1.6;margin-bottom:10px;}
-.path .go{font-family:var(--util);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);font-weight:700;}
-.contact{font-family:var(--util);font-size:1rem;line-height:1.9;margin-top:10px;}
-.contact a{color:var(--forest);text-decoration:none;}
-.contact a:hover{text-decoration:underline;}
-form{background:var(--bg-warm);border:1px solid var(--line);border-radius:10px;padding:30px 26px;}
-.field{margin-bottom:20px;}
-.field label{display:block;font-family:var(--util);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px;}
-.field .hint{font-family:var(--util);font-size:.86rem;color:var(--ink-soft);margin:0 0 8px;font-weight:400;line-height:1.45;text-transform:none;letter-spacing:0;}
-.field input,.field textarea,.field select{width:100%;font-family:var(--body);font-size:1.05rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:11px 13px;}
-.field textarea{min-height:96px;resize:vertical;}
-.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--forest);}
-.radio-list{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
-.radio-list label{display:flex;align-items:center;font-family:var(--body);font-size:1.02rem;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400;margin:0;}
-.radio-list input{width:auto;margin-right:10px;}
-.q-section{margin-bottom:44px;padding-top:26px;border-top:1px solid var(--line);}
-.q-section:first-of-type{border-top:none;padding-top:0;}
-.q-section h3{font-size:1.4rem;margin-bottom:14px;}
-.q-section .q-eyebrow{font-family:var(--util);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:6px;}
-.btn{appearance:none;cursor:pointer;width:100%;background:var(--forest);color:var(--bg);font-family:var(--util);font-size:1rem;font-weight:700;letter-spacing:.02em;border:none;border-radius:6px;padding:15px 18px;margin-top:8px;transition:background .18s ease;}
-.btn:hover,.btn:focus{background:var(--forest-2);outline:2px solid var(--sage);outline-offset:2px;}
-.form-note{font-family:var(--util);font-size:.82rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.5;}
-footer{background:var(--bg-warm);border-top:1px solid var(--line);padding:44px 0 40px;font-family:var(--util);font-size:.94rem;color:var(--ink-soft);margin-top:40px;}
-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;}
-@media (max-width:720px){footer .wrap{grid-template-columns:1fr;gap:24px;}}
-footer .fname{font-family:var(--body);color:var(--ink);font-size:1.1rem;}
-footer .fname span{font-family:var(--util);display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
-footer a{color:var(--forest);text-decoration:none;}footer a:hover{text-decoration:underline;}
-.disclaimer{font-size:.78rem;line-height:1.6;color:#8B8B84;}
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease;}
-.reveal.in{opacity:1;transform:none;}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
-a.skip{position:absolute;left:-9999px;}
-a.skip:focus{left:16px;top:16px;position:fixed;background:var(--bg);color:var(--forest);padding:10px 16px;border-radius:4px;z-index:50;border:1px solid var(--line);}
-h1 em,h2 em,h3 em,h4 em,.pull{font-family:'Times New Roman',Georgia,serif;font-style:italic;}
+:root{
+  --bg:#F4EFE4; --paper:#FDFCFA; --ink:#1C1C1C; --muted:#5d5b55; --rule:#E8E6DF;
+  --forest:#2B3D30; --sage:#99A189; --sage2:#B9BFAA; --gold:#C9A45C; --blush:#E7C3B5;
+  --cw:min(90vw,420px); --ch:min(82svh,640px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{font-family:"Times New Roman",Times,serif;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 30%,#FBF8F1 0%,var(--bg) 70%)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.stage{position:fixed;inset:0;display:grid;place-items:center;perspective:1600px}
+
+/* ---------- envelope ---------- */
+.env{position:absolute;width:min(84vw,360px);aspect-ratio:3/2;transition:transform .9s cubic-bezier(.5,0,.75,0),opacity .9s}
+.env-back{position:absolute;inset:0;background:var(--forest);border-radius:6px;box-shadow:0 18px 40px rgba(43,61,48,.28)}
+.env-peek{position:absolute;left:6%;right:6%;top:8%;bottom:6%;background:var(--paper);border-radius:3px;
+  transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.env-front{position:absolute;inset:0;border-radius:6px;background:var(--sage);
+  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3}
+.env-flap{position:absolute;left:0;right:0;top:0;height:58%;background:#8C957C;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:4;
+  transition:transform .6s ease-in,z-index 0s .3s}
+.env-to{position:absolute;left:0;right:0;bottom:13%;text-align:center;z-index:5;color:var(--paper);pointer-events:none}
+.env-to small{display:block;font:700 10px/1 Lato,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.env-to b{font:500 clamp(20px,6vw,26px)/1.15 "Playfair Display",Georgia,serif;padding:0 12px;display:block}
+.seal{position:absolute;left:50%;top:52%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 35% 30%,#e3c78a,var(--gold) 55%,#a9853f);display:grid;place-items:center;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .35s,opacity .35s}
+.seal svg{width:22px;height:22px}
+.tap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 9svh);text-align:center;
+  font:700 12px/1 Lato,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--forest);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.env.open .seal{transform:scale(.4);opacity:0}
+.env.open .env-flap{transform:rotateX(180deg);z-index:1}
+.env.open .env-peek{transform:translateY(-62%)}
+.env.gone{transform:translateY(120svh) rotate(8deg);opacity:0}
+
+/* ---------- card ---------- */
+.card{position:absolute;width:var(--cw);height:var(--ch);transform-style:preserve-3d;
+  opacity:0;transform:translateY(8svh) scale(.6);transition:transform .8s cubic-bezier(.2,.8,.25,1.05),opacity .5s;pointer-events:none}
+.card.show{opacity:1;transform:none;pointer-events:auto}
+.inside,.cover{position:absolute;inset:0;border-radius:10px;background:var(--paper);
+  box-shadow:0 22px 50px rgba(43,61,48,.22),0 2px 0 var(--rule) inset}
+.cover{transform-origin:0 50%;transition:transform 1.25s cubic-bezier(.6,.05,.3,1),box-shadow 1.25s;backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;z-index:2;
+  border:1px solid var(--rule)}
+.cover:after{content:"";position:absolute;inset:12px;border:1px solid var(--sage2);border-radius:6px;pointer-events:none}
+.card.opened .cover{transform:rotateY(-178deg);box-shadow:none}
+.label{font:700 11px/1 Lato,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sage)}
+.cover h1{font:500 clamp(34px,10vw,46px)/1.04 "Playfair Display",Georgia,serif;margin:14px 0 12px;color:var(--forest)}
+.cover p{margin:0;font-size:clamp(17px,4.6vw,20px);color:var(--muted)}
+.cover .house{width:62%;margin:8px 0 14px}
+
+.inside{overflow:hidden;border:1px solid var(--rule)}
+.scroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 26px 30px;text-align:center}
+.pop{width:min(58%,220px);margin:4px auto 4px;transform-origin:50% 100%;transform:perspective(500px) rotateX(-88deg);opacity:0}
+.card.opened .pop{animation:popup .9s cubic-bezier(.3,1.6,.5,1) .75s forwards}
+@keyframes popup{0%{transform:perspective(500px) rotateX(-88deg);opacity:0}25%{opacity:1}100%{transform:perspective(500px) rotateX(0);opacity:1}}
+.inside h2{font:500 clamp(26px,7.6vw,34px)/1.12 "Playfair Display",Georgia,serif;color:var(--forest);margin:10px 0 6px}
+.inside .label{display:block;margin-top:6px}
+#forName{margin:2px 0 0;color:var(--forest)}
+.rule{width:56px;height:1px;background:var(--sage);margin:18px auto}
+.note{font-size:clamp(20px,5.4vw,23px);line-height:1.6;color:var(--ink);white-space:pre-line;text-align:left;margin:0}
+.sig{margin:18px 0 0;text-align:left;font-size:clamp(20px,5.4vw,23px)}
+.sig b{display:block;font:400 clamp(26px,7vw,30px)/1.2 "Times New Roman",Times,serif;color:var(--forest);margin-top:2px}
+.reveal{opacity:0;transform:translateY(10px)}
+.card.opened .reveal{animation:rise .7s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);font:400 11px/1.6 Lato,sans-serif;letter-spacing:.08em;color:var(--muted)}
+.foot b{font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.again{margin-top:14px;font:700 11px/1 Lato,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);
+  border-bottom:1px solid var(--sage);padding-bottom:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="topbar"><div class="wrap"><a class="brand" href="/">Kelsie Jimenez<span class="brand-sub">Client Hub</span></a>
-<nav><a href="buyer.html" >Buyer</a><a href="seller.html" >Seller</a><a href="buyer-questionnaire.html" >Questionnaire</a></nav></div></header>
+<div class="stage" id="stage">
+  <button class="env" id="env" aria-label="Open your card">
+    <div class="env-back"></div>
+    <div class="env-peek"></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal"><svg viewBox="0 0 24 24"><path fill="#FDFCFA" d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></div>
+    <div class="env-to"><small>A card for</small><b id="toName">You</b></div>
+  </button>
+  <div class="tap" id="tap">Tap to open</div>
 
-<section class="hero-slim">
-  <img class="hero-img" src="https://forsalebyowner.kelsiejimenez.com/neighborhood.jpg" alt="A quiet Utah County neighborhood at golden hour" />
-  <div class="hero-scrim"></div>
-  <div class="hero-inner">
-    <span class="hero-eyebrow">Client Hub</span>
-    <h1 class="hero-title">Welcome. Everything you need, in one place.</h1>
-  </div>
-</section>
-
-<main id="main">
-<section>
-  <div class="wrap read reveal">
-    <span class="label">Start here</span>
-    <h2>Open the path that fits.</h2>
-    <p class="lede">This is where your transaction lives. Read the page for the stage you are in, keep it open, text Kelsie when you have a question. That is the whole system.</p>
-    <div class="paths">
-      <a class="path" href="buyer.html"><h3>Buying a home</h3><p>The full buyer journey. Fourteen stages from your first questionnaire through the day you get keys.</p><span class="go">Open the buyer journey &rarr;</span></a>
-      <a class="path" href="seller.html"><h3>Selling a home</h3><p>The full seller journey. Listing prep through closing, with links out to the deeper prep guide.</p><span class="go">Open the seller journey &rarr;</span></a>
+  <div class="card" id="card">
+    <div class="inside">
+      <div class="scroll">
+        <svg class="pop" viewBox="0 0 200 170" aria-hidden="true"><use href="#house"/></svg>
+        <span class="label reveal" id="forName" style="animation-delay:1.3s"></span>
+        <h2 class="reveal" id="headline" style="animation-delay:1.35s">Happy Homiversary</h2>
+        <span class="label reveal" style="animation-delay:1.5s">Home is where the heart is</span>
+        <div class="rule reveal" style="animation-delay:1.6s"></div>
+        <p class="note reveal" id="note" style="animation-delay:1.75s"></p>
+        <p class="sig reveal" style="animation-delay:2s">With love,<b id="from">Kelsie</b></p>
+        <div class="foot reveal" style="animation-delay:2.2s"><b>Kelsie Jimenez</b><br>The Perry Group | Real Broker LLC</div>
+        <button class="again reveal" id="again" style="animation-delay:2.3s">Open it again</button>
+      </div>
     </div>
-    <div class="panel" style="margin-top:34px;"><p class="fine">Two ways to reach me any time: text 801.420.2284 or email kelsie.jimenez@theperry.group. The fastest is text.</p></div>
+    <button class="cover" id="cover" aria-label="Open the card">
+      <span class="label" id="coverLabel">Happy</span>
+      <h1>Homiversary</h1>
+      <svg class="house" viewBox="0 0 200 170" aria-hidden="true"><use href="#house"/></svg>
+      <p>Home is where the heart is</p>
+    </button>
   </div>
-</section>
-
-<section class="band-warm">
-  <div class="wrap read reveal">
-    <span class="label">Contact</span>
-    <h2>Kelsie Jimenez, Listing Specialist.</h2>
-    <p>The Perry Group | Real Broker LLC. Pleasant Grove, Utah. Utah real estate license 11407496-SA00.</p>
-    <div class="contact">
-      <a href="tel:+18014202284">801.420.2284</a><br/>
-      <a href="mailto:kelsie.jimenez@theperry.group">kelsie.jimenez@theperry.group</a><br/>
-      <a href="https://kelsiejimenez.com">kelsiejimenez.com</a>
-    </div>
-  </div>
-</section>
-</main>
-<footer><div class="wrap">
-<div>
-<div class="fname">Kelsie Jimenez<span>The Perry Group | Real Broker LLC</span></div>
-<p style="margin-top:14px;">2168 W Grove Pkwy, Suite 225<br/>Pleasant Grove, UT 84062</p>
-<p><a href="tel:+18014202284">801.420.2284</a> &nbsp;&middot;&nbsp; <a href="mailto:kelsie.jimenez@theperry.group">kelsie.jimenez@theperry.group</a></p>
-<p>Utah Real Estate License 11407496-SA00</p>
 </div>
-<div><p class="disclaimer">This is a private client resource. Not for distribution. Every transaction is different, this hub is a general roadmap, not legal or tax advice. Reach out with questions any time.</p></div>
-</div></footer>
-<script>(function(){var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var items=document.querySelectorAll('.reveal');if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in');});return;}var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -8% 0px'});items.forEach(function(el){obs.observe(el);});})();</script>
-</body></html>
+<canvas id="fx"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="house">
+      <ellipse cx="100" cy="160" rx="92" ry="9" fill="#E3E5DA"/>
+      <rect x="128" y="34" width="16" height="36" fill="#2B3D30"/>
+      <rect x="125" y="30" width="22" height="7" rx="1.5" fill="#1F2D23"/>
+      <rect x="38" y="78" width="124" height="80" fill="#FBF7EF" stroke="#2B3D30" stroke-width="2.5"/>
+      <g stroke="#E8E6DF" stroke-width="1.5"><path d="M40 94h120M40 110h120M40 126h120M40 142h120"/></g>
+      <path d="M24 82 100 20l76 62z" fill="#2B3D30"/>
+      <path d="M24 82 100 20l76 62" fill="none" stroke="#C9A45C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M100 70s-13-7.6-16-15.4C82 49 85.6 43.6 91 43.6c3.6 0 6 2 9 5.4 3-3.4 5.4-5.4 9-5.4 5.4 0 9 5.4 7 11-3 7.8-16 15.4-16 15.4z" fill="#C9A45C"/>
+      <rect x="86" y="110" width="28" height="48" rx="2" fill="#99A189" stroke="#2B3D30" stroke-width="2.5"/>
+      <circle cx="107" cy="136" r="2.4" fill="#C9A45C"/>
+      <g fill="#FDFCFA" stroke="#2B3D30" stroke-width="2.5">
+        <rect x="50" y="96" width="24" height="24" rx="1.5"/><rect x="126" y="96" width="24" height="24" rx="1.5"/>
+      </g>
+      <g stroke="#2B3D30" stroke-width="1.6"><path d="M62 96v24M50 108h24M138 96v24M126 108h24"/></g>
+      <g fill="#99A189"><circle cx="40" cy="152" r="10"/><circle cx="52" cy="155" r="7"/><circle cx="160" cy="152" r="10"/><circle cx="148" cy="155" r="7"/></g>
+      <path d="M100 158v4" stroke="#C9A45C" stroke-width="3"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var clean = function(s, max){ return (s || "").replace(/\s+$/,"").slice(0, max); };
+  var to = clean(q.get("to"), 60);
+  var from = clean(q.get("from"), 40) || "Kelsie";
+  var years = parseInt(q.get("y"), 10);
+  var msg = clean(q.get("msg"), 700) ||
+    "Happy Homiversary! It has been so fun watching this house turn into your home. I hope this next year brings even more good memories. So grateful I got to be part of it!";
+
+  function ord(n){ var s=["th","st","nd","rd"], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+
+  document.getElementById("toName").textContent = to || "You";
+  document.getElementById("note").textContent = msg;
+  document.getElementById("from").textContent = from;
+  if (years > 0 && years < 100) {
+    document.getElementById("coverLabel").textContent = "Happy " + ord(years);
+    document.getElementById("headline").textContent = "Happy " + ord(years) + " Homiversary";
+  }
+  if (to) document.getElementById("forName").textContent = "For " + to; else document.getElementById("forName").remove();
+  if (to) document.title = "A Happy Homiversary card for " + to;
+
+  var env = document.getElementById("env"), card = document.getElementById("card"),
+      cover = document.getElementById("cover"), tap = document.getElementById("tap");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var step = 0, timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+
+  function openEnvelope(){
+    if (step) return; step = 1;
+    tap.style.visibility = "hidden";
+    env.classList.add("open");
+    later(function(){ env.classList.add("gone"); card.classList.add("show"); }, 1250);
+    later(openCard, 3100);
+  }
+  function openCard(){
+    if (step > 1) return; step = 2;
+    card.classList.add("opened");
+    cover.setAttribute("tabindex","-1");
+    later(confetti, 900);
+  }
+  env.addEventListener("click", openEnvelope);
+  cover.addEventListener("click", function(){ if (step === 1) openCard(); });
+  document.getElementById("again").addEventListener("click", function(){
+    timers.forEach(clearTimeout); timers = []; step = 0;
+    card.classList.remove("opened","show"); env.classList.remove("open","gone");
+    tap.style.visibility = ""; card.querySelector(".scroll").scrollTop = 0;
+  });
+
+  // light confetti burst: about 4 seconds, then the loop stops
+  function confetti(){
+    if (reduce) return;
+    var c = document.getElementById("fx"), x = c.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+    var cols = ["#2B3D30","#99A189","#C9A45C","#E7C3B5","#B9BFAA"], P = [];
+    for (var i = 0; i < 110; i++) P.push({
+      x: W/2 + (Math.random()-.5)*80, y: H*.32, vx: (Math.random()-.5)*10, vy: -Math.random()*9-4,
+      r: Math.random()*Math.PI, vr: (Math.random()-.5)*.3, w: 5+Math.random()*6, h: 3+Math.random()*4,
+      c: cols[i % cols.length], heart: i % 9 === 0
+    });
+    var t0 = performance.now();
+    (function frame(t){
+      var age = (t - t0) / 1000;
+      x.clearRect(0, 0, W, H);
+      x.globalAlpha = Math.max(0, Math.min(1, 4.5 - age));
+      P.forEach(function(p){
+        p.vy = Math.min(p.vy + .2, 2.6); p.vx *= .97; p.x += Math.sin((age + p.r) * 3) * .6; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+        if (p.heart) { x.font = "14px serif"; x.fillText("♥", -5, 5); }
+        else x.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        x.restore();
+      });
+      if (age < 4.5) requestAnimationFrame(frame); else x.clearRect(0, 0, W, H);
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>
