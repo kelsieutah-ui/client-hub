@@ -1,8 +1,8 @@
 {
-  "current_theme": "snowman",
-  "current_name_style": "script",
-  "current_tagline": "Happy Holidays",
-  "updated": "2026-12-01",
+  "current_theme": "tree",
+  "current_name_style": "print",
+  "current_tagline": "Merry Christmas",
+  "updated": "2026-12-15",
   "history": [
     {
       "date": "2026-10-24",
@@ -39,6 +39,12 @@
       "theme": "snowman",
       "name_style": "script",
       "tagline": "Happy Holidays"
+    },
+    {
+      "date": "2026-12-15",
+      "theme": "tree",
+      "name_style": "print",
+      "tagline": "Merry Christmas"
     }
   ]
 }
