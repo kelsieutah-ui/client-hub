@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Your Home Buying Guide, the booklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--forest:#2B3D30;--deep:#1C2A22;--paper:#F6F1EA;--ink:#1C1C1C;--soft:#6B6B64;--sage:#99A189;--line:#D9D7CD;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;}
+*{box-sizing:border-box}
+html{background:#2a332d;scroll-behavior:smooth}
+body{margin:0;padding:28px 14px 60px;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{position:relative;width:100%;max-width:816px;min-height:1056px;margin:0 auto 28px;background:var(--paper);box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+a{color:var(--forest)}
+p,li{text-wrap:pretty;hyphens:none} h1,h2,h3,h4{text-wrap:balance}
+/* cover */
+.cover{color:var(--paper);justify-content:flex-end;background:var(--deep) center bottom/cover no-repeat}
+
+.cover .in{position:relative;padding:0 64px 72px}
+.cover .lab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:5.4rem;line-height:.9;letter-spacing:-.03em;margin:18px 0 22px}
+.cover h1 em{font-style:italic}
+.cover p{max-width:40ch;font-size:1.02rem;line-height:1.6;margin:0 0 30px}
+.cover .by{border-top:1px solid #8a8c84;padding-top:18px;font-family:"Times New Roman",serif;font-size:1.1rem}
+.cover .by small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:4px}
+/* contents */
+.contents{padding:64px 72px}
+.contents .lab,.back .lab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.contents h2,.back h2{font-family:var(--serif);font-weight:400;font-size:3.6rem;line-height:.95;letter-spacing:-.02em;margin:12px 0 22px}
+.contents h2 em,.back h2 em{font-style:italic}
+.contents ol{list-style:none;margin:0;padding:0;columns:1}
+.contents li a{display:flex;gap:18px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.28rem;line-height:1.15}
+.contents li a span{font-family:var(--sans);font-size:.72rem;color:var(--soft);min-width:24px}
+.contents .chapnote{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);margin:18px 0 2px}
+/* stage pages */
+.stage .ph{height:330px;flex:none;background:var(--deep) center/cover no-repeat}
+.stage .txt{padding:44px 72px 70px;flex:1}
+.kick{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.kick span:last-child{color:var(--forest)}
+.stage h2{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;letter-spacing:-.02em;margin:0 0 22px;color:var(--ink)}
+.stage p,.stage li{font-size:.98rem;line-height:1.68;color:#2a2a28}
+.stage p{margin:0 0 1em}
+.stage ul,.stage ol{padding-left:20px;margin:0 0 1.1em}
+.stage li{margin-bottom:5px}
+.stage h4{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;color:var(--forest);margin:26px 0 8px}
+.stage strong{font-weight:600}
+.stage .callout{border-left:1px solid var(--sage);padding:2px 0 2px 18px;margin:16px 0;color:var(--soft);font-size:.93rem}
+.stage .warning{border-left:2px solid #b5615a;background:#FBF1EE;padding:14px 18px 4px;margin:18px 0;border-radius:0 8px 8px 0}
+.stage .warning,.stage .warning *{color:#6f2620;font-size:.93rem}
+.stage .ed-link{font-weight:500}
+.vid a{font-weight:500}
+.textme{margin-top:26px !important;padding-top:18px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:1.3rem !important;line-height:1.3 !important;color:var(--forest) !important}
+.textme span{display:block;font-family:var(--sans);font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;padding:0 72px 30px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+/* back */
+.back{padding:80px 72px;justify-content:space-between}
+.back .contact a{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--forest);text-decoration:none;margin-bottom:6px}
+.back .legal{border-top:1px solid var(--line);padding-top:20px;font-size:.78rem;line-height:1.6;color:var(--soft)}
+.back .legal b{display:block;font-family:"Times New Roman",serif;font-weight:400;font-size:1.05rem;color:var(--ink)}
+/* phones */
+@media (max-width:700px){
+  body{padding:12px 8px 40px}
+  .page{min-height:0}
+  .cover{min-height:92vh}
+  .cover .in,.contents,.stage .txt,.back{padding-left:26px;padding-right:26px}
+  .cover h1{font-size:3.4rem}
+  .contents h2,.back h2{font-size:2.6rem}
+  .stage .ph{height:220px}
+  .stage h2{font-size:2.2rem}
+  .foot{padding:0 26px 22px}
+}
+/* print = the PDF */
+@page{size:8.5in 11in;margin:0}
+@media print{
+  html,body{background:none;padding:0}
+  .page{width:8.5in;max-width:none;min-height:11in;margin:0;box-shadow:none;break-after:page}
+  .stage{min-height:11in}
+  .stage .ph{height:3in}
+  .stage .txt{padding:32px 64px 30px}
+  .stage p,.stage li{font-size:.9rem;line-height:1.6}
+  .stage h2{font-size:2.6rem;margin-bottom:16px}
+  .foot{padding:0 64px 26px}
+  .contents li a{break-inside:avoid}
+  .stage.long .ph{height:1.7in}
+  .stage.longer .ph{height:1.1in}
+  .stage.longer p,.stage.longer li{font-size:.84rem;line-height:1.5}
+  .stage.longer h4{font-size:1.25rem;margin:16px 0 6px}
+  .stage.longer .txt{padding-top:22px}
+  a{text-decoration:none}
+  .cover{height:11in}
+}
+</style></head><body>
+<section class="page cover" id="b-cover" style="background-image:url(guide-photos/web/booklet-cover.jpg)">
+  <div class="in">
+    <div class="lab">The booklet</div>
+    <h1><em>Your</em><br/>home buying guide</h1>
+    <p>Fourteen stages, from your first conversation to keys in&nbsp;hand. Keep it handy, and text&nbsp;Kelsie any&nbsp;time.</p>
+    <div class="by">Kelsie Jimenez<small>The Perry Group | Real Broker LLC</small></div>
+  </div>
+</section>
+<section class="page contents" id="b-contents">
+  <div class="lab">Inside</div>
+  <h2><em>Your</em> 14 stages</h2>
+  <p class="chapnote">Getting started</p>
+  <ol><li><a href="#b-questionnaire"><span>01</span>Tell Kelsie About You</a></li><li><a href="#b-consultation"><span>02</span>Book Your Buyer Consultation</a></li><li><a href="#b-buyer-broker-agreement"><span>03</span>Understanding Your Buyer Broker Agreement</a></li><li><a href="#b-purchase-contract"><span>04</span>Understanding the Real Estate Purchase Contract</a></li><li><a href="#b-pre-approval"><span>05</span>Get Fully Pre-Approved</a></li><li><a href="#b-shopping"><span>06</span>Time to Find the One</a></li></ol>
+  <p class="chapnote">The under contract chapter</p>
+  <ol><li><a href="#b-under-contract"><span>07</span>You're Under Contract, Here's What Happens Next</a></li><li><a href="#b-earnest-money"><span>08</span>Deposit Your Earnest Money</a></li><li><a href="#b-inspections"><span>09</span>Don't Skip This Part</a></li><li><a href="#b-seller-disclosures"><span>10</span>Review These Documents Carefully</a></li><li><a href="#b-appraisal"><span>11</span>The Appraisal, What to Expect</a></li><li><a href="#b-clear-to-close"><span>12</span>Clear to Close, The Magic Words</a></li><li><a href="#b-final-walkthrough"><span>13</span>Final Walkthrough, This Is a Confirmation, Not an Inspection</a></li><li><a href="#b-closing-day"><span>14</span>Closing Day, You Made It</a></li></ol>
+</section>
+
+<section class="page stage" id="b-questionnaire">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-01.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Getting started</span><span>Stage 01</span></div>
+    <h2>Tell Kelsie About You</h2>
+    <p>Before your first meeting, take a few minutes to fill out your buyer questionnaire. This helps Kelsie understand your goals, timeline, and priorities so your consultation is focused and useful, not generic.</p>
+<p><a class="ed-link" href="https://clients.kelsiejimenez.com/buyer-questionnaire.html" target="_top">Fill out your buyer questionnaire</a></p>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie at 801.420.2284 when your questionnaire is in and we will book the consult.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>01</span></div>
+</section>
+<section class="page stage" id="b-consultation">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-02.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Getting started</span><span>Stage 02</span></div>
+    <h2>Book Your Buyer Consultation</h2>
+    <p>This is a no-pressure conversation to talk through your goals, answer your questions, and make sure you understand exactly how the buying process works in Utah County. Plan for about 30 minutes.</p>
+<p><a class="ed-link" href="https://calendly.com/kelsie-utah/30min" rel="noopener" target="_top">Book your consultation</a></p>
+    <p class="textme"><span>Text Kelsie</span>Text 801.420.2284 to book, or tap the calendar link above.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>02</span></div>
+</section>
+<section class="page stage" id="b-buyer-broker-agreement">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-03.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Getting started</span><span>Stage 03</span></div>
+    <h2>Understanding Your Buyer Broker Agreement</h2>
+    <p>Before you start shopping, you'll sign a Buyer Broker Agreement. It spells out the working relationship between you and Kelsie: the search window you're committing to, how she gets paid, and what she is obligated to do for you as your agent. Signing it means you have chosen Kelsie to represent you exclusively during that window, and in return you get real advocacy, honest advice, aggressive negotiation, and a fiduciary duty owed to your interests, not the seller's.</p>
+<!-- future BBA walkthrough video embed goes here -->
+    <p class="textme"><span>Text Kelsie</span>Questions on the buyer broker agreement, text 801.420.2284 before you sign anything.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>03</span></div>
+</section>
+<section class="page stage" id="b-purchase-contract">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-04.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Getting started</span><span>Stage 04</span></div>
+    <h2>Understanding the Real Estate Purchase Contract</h2>
+    <p>The REPC is the contract you'll sign when you make an offer. It's long and full of legal language, so in this walkthrough Kelsie breaks it down section by section in plain English so you know exactly what you're signing.</p>
+<p class="vid"><a href="buyer.html#purchase-contract" target="_top">Watch the short video for this stage in your online guide</a></p>
+    <p class="textme"><span>Text Kelsie</span>Questions on any REPC section, text 801.420.2284 and Kelsie will walk you through it.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>04</span></div>
+</section>
+<section class="page stage" id="b-pre-approval">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-05.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Getting started</span><span>Stage 05</span></div>
+    <h2>Get Fully Pre-Approved</h2>
+    <p>There's a difference between pre-qualified and pre-approved. You want to be fully pre-approved before you start shopping, it makes your offers stronger and prevents surprises later. Contact your lender and get the full approval letter, not just a soft estimate. For a deeper walkthrough on how the loan and appraisal fit together, read Kelsie's <a href="https://guide.kelsiejimenez.com/financing-appraisal.html" rel="noopener" target="_blank">financing and appraisal guide</a>.</p><div class="callout"><div>TJ Shelley</div><div>First Colony Home Loans</div><div><a href="tel:8016608661">📞 801-660-8661</a><a href="mailto:tjs@firstcolonymortgage.com">✉ tjs@firstcolonymortgage.com</a></div><div><a class="ed-link" href="https://fcm.tidalwave.ai/signup/torin.shelley/D6NJJJ536C4Q72PTE7BG" rel="noopener" target="_top">Start your application with TJ</a></div><div>Kelsie recommends TJ but encourages you to loan shop. Getting multiple quotes is always a smart move.</div></div>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie your lender's name and estimated close timeline once you are pre-approved.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>05</span></div>
+</section>
+<section class="page stage" id="b-shopping">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-06.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Getting started</span><span>Stage 06</span></div>
+    <h2>Time to Find the One</h2>
+    <p>You're pre-approved and ready to go. Here's what to keep in mind while you're shopping: stay within your pre-approved range, keep your credit clean (no new accounts, no large purchases), and communicate with Kelsie before you fall in love with anything online, not every listing tells the full story.</p>
+    <p class="textme"><span>Text Kelsie</span>See something you like, text Kelsie right away so we can tour before the weekend.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>06</span></div>
+</section>
+<section class="page stage" id="b-under-contract">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-07.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 07</span></div>
+    <h2>You're Under Contract, Here's What Happens Next</h2>
+    <p>Congratulations! From here, several things will happen almost simultaneously. Don't panic, Kelsie will walk you through each one.</p><h4>What's happening right now:</h4><ul><li>Earnest money must be deposited within 4 calendar days</li><li>The seller will send over the Seller Property Condition Disclosure (SPCD)</li><li>Title will send the preliminary title report</li><li>You need to schedule your inspections immediately, your due diligence window has started</li></ul><p>Head to the next steps below to work through each one.</p>
+    <p class="textme"><span>Text Kelsie</span>Under contract feels overwhelming, text 801.420.2284 and Kelsie will map the next 30 days for you.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>07</span></div>
+</section>
+<section class="page stage" id="b-earnest-money">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-08.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 08</span></div>
+    <h2>Deposit Your Earnest Money</h2>
+    <p>To keep your contract on track, earnest money must be submitted within 4 calendar days of acceptance. You have three options:</p><ol><li><strong>Cashier's Check</strong>, Obtain from your bank made out to the title company and deliver directly.</li><li><strong>Wire Transfer</strong>, Send funds electronically. Wire fees may apply.</li><li><strong>Mobile Deposit via the Earnest App</strong>, Convenient, though fees may apply.</li></ol><p>Let Kelsie know which method works best and she'll coordinate with the title company to get you instructions.</p><div class="callout">⏰ <strong>Deadline:</strong> 4 calendar days from contract acceptance. Do not miss this.</div><div class="warning"><strong>⚠️ Wire Fraud Warning, Please Read</strong><ul><li>Confirm wire instructions by calling the title company directly using their publicly listed number</li><li>Never trust wire instructions sent only by email</li><li>Never trust a caller providing new or updated wire instructions</li></ul><p style="margin:8px 0 0">When in doubt, call Kelsie first.</p></div>
+    <p class="textme"><span>Text Kelsie</span>Wire confirmed, text Kelsie a photo of your confirmation so it goes in the file.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>08</span></div>
+</section>
+<section class="page stage" id="b-inspections">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-09.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 09</span></div>
+    <h2>Don't Skip This Part</h2>
+    <p>This is your opportunity to dig in, research, inspect, and feel confident about your investment before you're fully committed. Kelsie's <a href="https://guide.kelsiejimenez.com/due-diligence-guide.html" rel="noopener" target="_blank">due diligence guide</a> covers the whole window in depth.</p><h4>Recommended Inspectors</h4><ul><li><strong>Andy Torgerson</strong>, <a href="https://www.360homecheck.com" rel="noopener" target="_blank">360 Home Check</a>, <a href="tel:8017354642">(801) 735-4642</a></li><li><strong><a href="https://a1utahhomeinspector.com" rel="noopener" target="_blank">A1 Utah Home Inspectors</a></strong>, <a href="tel:4357573361">(435) 757-3361</a></li></ul><p>General Inspection covers structural, mechanical, and overall property condition. Optional add-ons:</p><ul><li>Mold Inspection</li><li>Meth Testing</li><li>Pest / Termite Inspection</li><li>Sewer Scope</li></ul><p><em>Tip: Even with the SPCD, always get your own inspection.</em></p><h4>Title &amp; Property Documents</h4><p>Your title company will send a title report showing the plat map, ownership on record, and any liens or easements. Review carefully along with any HOA documents.</p><h4>Other Things Worth Researching</h4><ul><li><a href="https://www.utah.gov/" rel="noopener" target="_blank">City Planning / Zoning</a></li><li><a href="https://www.crimemapping.com" rel="noopener" target="_blank">Crime &amp; Safety Maps</a></li><li><a href="https://www.nsopw.gov/" rel="noopener" target="_blank">Sex Offender Registry</a></li><li><a href="https://msc.fema.gov/portal/home" rel="noopener" target="_blank">FEMA Flood Maps</a></li><li><a href="https://www.utahcounty.gov/dept/assessor/" rel="noopener" target="_blank">Property Tax History</a></li><li><a href="https://www.niche.com/k-12/search/best-school-districts/s/utah/" rel="noopener" target="_blank">School District Ratings</a></li><li><a href="https://air.utah.gov" rel="noopener" target="_blank">Air Quality</a></li></ul>
+    <p class="textme"><span>Text Kelsie</span>Inspection scheduled, text Kelsie the date and time so we can plan the report review.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>09</span></div>
+</section>
+<section class="page stage" id="b-seller-disclosures">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-10.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 10</span></div>
+    <h2>Review These Documents Carefully</h2>
+    <h4>Seller Property Condition Disclosure (SPCD)</h4><p>The seller is required to disclose any known issues with the property. Sign and initial to confirm you received and read it. <strong>Important:</strong> signing does not mean you agree with the condition of the home, it only documents that you received it.</p><h4>HOA Documents &amp; CC&amp;Rs (if applicable)</h4><p>Read carefully. These outline monthly fees, rules, and restrictions. No signature required, just read and flag anything that raises a question.</p><h4>Preliminary Title Report</h4><p>The title company will send this showing the plat map, ownership on record, and any recorded liens. Open it, read it, and reply to confirm receipt. Forward anything confusing to Kelsie.</p><h4>Your To-Do List</h4><ul><li>Sign and initial the SPCD</li><li>Read HOA documents if applicable</li><li>Reply to title company to confirm receipt of title report</li></ul>
+    <p class="textme"><span>Text Kelsie</span>SPCD or HOA doc raises a question, text a photo to 801.420.2284 and we will talk it through.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>10</span></div>
+</section>
+<section class="page stage" id="b-appraisal">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-11.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 11</span></div>
+    <h2>The Appraisal, What to Expect</h2>
+    <p>Your lender will coordinate with you to order the appraisal. An appraiser will visit the home and determine its market value based on comparable sales in the area. For the full picture on how appraisal and financing fit together, read Kelsie's <a href="https://guide.kelsiejimenez.com/financing-appraisal.html" rel="noopener" target="_blank">financing and appraisal guide</a>.</p><p>You don't need to be there. The seller or listing agent will coordinate access.</p><h4>Two Possible Outcomes</h4><ul><li><strong>Appraisal comes in at or above purchase price</strong>, you're good to go, nothing changes.</li><li><strong>Appraisal comes in low</strong>, this means the home appraised for less than your offer price. Kelsie will walk you through your options, which may include negotiating with the seller, making up the difference, or in some cases canceling the contract depending on your REPC terms.</li></ul><p>Appraisals typically take 1, 2 weeks to complete. Your lender will notify you when it's in.</p>
+    <p class="textme"><span>Text Kelsie</span>Once the appraisal is ordered, text Kelsie the ordered date and we will watch for the result together.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>11</span></div>
+</section>
+<section class="page stage" id="b-clear-to-close">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-12.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 12</span></div>
+    <h2>Clear to Close, The Magic Words</h2>
+    <p>Clear to Close means your lender has fully reviewed and approved your loan. This is one of the best things you'll hear during this process.</p><h4>What It Means</h4><ul><li>Your income, assets, credit, and the property have all been verified</li><li>The underwriter has signed off</li><li>You are approved to close</li></ul><h4>What Happens Next</h4><ul><li>Title will prepare your final closing disclosure</li><li>You'll review the closing disclosure, compare it to your loan estimate and flag anything that looks different</li><li>Closing will be scheduled, usually within a few days</li></ul><p>At this point you are on the finish line. Do not make any large purchases, open new credit accounts, or change jobs before you close. Even at this stage it can affect your loan.</p><h4>Setting Up Utilities Before You Move In</h4><p>Schedule phone-based utilities (electric, gas, water) to turn on the day of signing. For services requiring installation (internet, cable, security) wait until after possession. Kelsie's <a href="https://guide.kelsiejimenez.com/moving-resource-guide.html" rel="noopener" target="_blank">full moving and utilities checklist</a> lists every provider and account to update.</p><ul><li><strong>Electric:</strong> Rocky Mountain Power, (888) 221-7070</li><li><strong>Gas:</strong> Enbridge Gas, (800) 323-5517</li></ul>
+    <p class="textme"><span>Text Kelsie</span>Clear to close means you should not open new credit or make large purchases. Questions, text Kelsie.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>12</span></div>
+</section>
+<section class="page stage" id="b-final-walkthrough">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-13.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 13</span></div>
+    <h2>Final Walkthrough, This Is a Confirmation, Not an Inspection</h2>
+    <p>No earlier than 7 days before closing, you have the right to walk through the property to confirm it's in the same condition as when you went under contract.</p><h4>What You're Checking</h4><ul><li>All agreed-upon repairs have been completed</li><li>Nothing has been removed that was supposed to stay (appliances, fixtures, etc.)</li><li>Property is broom clean</li><li>No new damage has occurred</li></ul><p>Bring your inspection report and walk through every room. Run the appliances, turn on faucets, flush toilets, check the garage door. If something is wrong, contact Kelsie immediately, do not wait until closing day.</p><p><strong>Important:</strong> From contract acceptance through closing, the seller cannot make major alterations to the property, take on new financial encumbrances, or accept new short-term rental bookings without your written consent.</p>
+    <p class="textme"><span>Text Kelsie</span>Something looks off on the walkthrough, text Kelsie before you sign anything.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>13</span></div>
+</section>
+<section class="page stage" id="b-closing-day">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-14.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>The under contract chapter</span><span>Stage 14</span></div>
+    <h2>Closing Day, You Made It</h2>
+    <p>For a deeper walkthrough of what happens at the signing table, read Kelsie's <a href="https://guide.kelsiejimenez.com/settlement-day.html" rel="noopener" target="_blank">settlement day guide</a>.</p>
+<h4>What to Bring</h4><ul><li>Government-issued photo ID</li><li>Wire confirmation (if you haven't already wired funds)</li></ul><h4>What to Expect</h4><ul><li>Plan for 1, 2 hours of signing</li><li>Title will walk you through every document</li><li>Once everything is signed and recorded, keys are yours</li></ul><h4>Possession and Keys</h4><p>Possession follows the terms in your REPC. If your contract states "possession upon recording," the seller releases keys only after the deed has been recorded with the county.</p><p>If signing happens later in the day, recording may not happen until the next business day. For example, signing Friday afternoon may mean recording, and keys, on Monday. The county processes recordings in order received and this cannot be rushed. Kelsie will keep you updated the moment it records.</p><p>For your first weeks in the home, Kelsie's <a href="https://guide.kelsiejimenez.com/new-homeowner-guide.html" rel="noopener" target="_blank">new homeowner guide</a> walks you through what to check, set up, and file away.</p><h4>Don't Forget to Update Your Address Everywhere</h4><p>Kelsie's <a href="https://guide.kelsiejimenez.com/moving-resource-guide.html" rel="noopener" target="_blank">full moving and utilities checklist</a> covers every account and service to switch: driver license, banks, insurance, subscriptions, and everything in between.</p>
+    <p class="textme"><span>Text Kelsie</span>Recording confirmed and keys in hand, text Kelsie a photo. Best text of the year.</p>
+  </div>
+  <div class="foot"><span>Your Home Buying Guide</span><span>14</span></div>
+</section>
+<section class="page back" id="b-back">
+  <div>
+    <div class="lab">Always available</div>
+    <h2><em>Text</em> is the fastest.</h2>
+    <p style="font-size:1.02rem;line-height:1.7;max-width:44ch">Any question, any stage, any time. Kelsie reads every message and gets back the same day when she can, next business day at the latest.</p>
+    <div class="contact"><a href="sms:+18014202284">801.420.2284</a><a href="mailto:kelsie.jimenez@theperry.group">kelsie.jimenez@theperry.group</a></div>
+  </div>
+  <div class="legal"><b>Kelsie Jimenez</b>The Perry Group | Real Broker LLC<br/>2168 W Grove Pkwy, Suite 225, Pleasant Grove, UT 84062<br/>Utah Real Estate License 11407496-SA00<br/><br/>This is a private client resource. Not for distribution. Every transaction is different, this guide is a general roadmap, not legal or tax advice.</div>
+</section>
+</body></html>

@@ -111,6 +111,19 @@ body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest
 .drawer li a span{font-family:var(--sans);font-size:.7rem;color:var(--soft);min-width:22px;}
 .drawer li a.cur{color:var(--forest);}
 .drawer li a.cur span{color:var(--forest);}
+/* booklet */
+.top-r{display:flex;align-items:center;gap:26px;}
+.bk{position:fixed;inset:0;z-index:50;background:#2a332d;display:none;flex-direction:column;}
+.bk.open{display:flex;}
+.bk-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--edge);background:var(--deep);color:#F6F1EA;}
+.bk-head .lab{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;}
+.bk-head .acts{display:flex;align-items:center;gap:18px;}
+.bk-head button,.bk-head a{background:none;border:0;color:#F6F1EA;font:500 .85rem var(--sans);cursor:pointer;text-decoration:none;padding:6px 0;}
+.bk-head a.dl{border:1px solid rgba(246,241,234,.5);border-radius:99px;padding:9px 18px;}
+.bk-head a.dl:hover{background:rgba(246,241,234,.12);}
+.bk-head .x{font-size:1.6rem;line-height:1;padding:0 2px;}
+.bk iframe{flex:1;width:100%;border:0;background:#2a332d;}
+@media (max-width:560px){.bk-head .lab{display:none;}.bk-head .acts{gap:14px;}.bk-head a.dl{padding:8px 14px;}}
 /* mobile: photo band on top, page scrolls */
 @media (max-width:860px){
   .slide{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);}
@@ -134,7 +147,7 @@ body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest
 <body class="on-full">
 <header class="top">
   <a class="brand" href="/">Kelsie Jimenez<small>Home Buying Guide</small></a>
-  <button class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false">Stages <i></i></button>
+  <div class="top-r"><button class="menu-btn" id="bookBtn" aria-controls="booklet">Booklet</button><button class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false">Stages <i></i></button></div>
 </header>
 
 <main class="deck" id="deck">
@@ -384,6 +397,13 @@ body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest
   <ol><li><a href="#questionnaire"><span>01</span>Tell Kelsie About You</a></li><li><a href="#consultation"><span>02</span>Book Your Buyer Consultation</a></li><li><a href="#buyer-broker-agreement"><span>03</span>Understanding Your Buyer Broker Agreement</a></li><li><a href="#purchase-contract"><span>04</span>Understanding the Real Estate Purchase Contract</a></li><li><a href="#pre-approval"><span>05</span>Get Fully Pre-Approved</a></li><li><a href="#shopping"><span>06</span>Time to Find the One</a></li><li><a href="#under-contract"><span>07</span>You're Under Contract, Here's What Happens Next</a></li><li><a href="#earnest-money"><span>08</span>Deposit Your Earnest Money</a></li><li><a href="#inspections"><span>09</span>Don't Skip This Part</a></li><li><a href="#seller-disclosures"><span>10</span>Review These Documents Carefully</a></li><li><a href="#appraisal"><span>11</span>The Appraisal, What to Expect</a></li><li><a href="#clear-to-close"><span>12</span>Clear to Close, The Magic Words</a></li><li><a href="#final-walkthrough"><span>13</span>Final Walkthrough, This Is a Confirmation, Not an Inspection</a></li><li><a href="#closing-day"><span>14</span>Closing Day, You Made It</a></li></ol>
 </div></div>
 
+<div class="bk" id="booklet" aria-hidden="true" role="dialog" aria-label="The booklet">
+  <div class="bk-head"><span class="lab">Your home buying guide, the booklet</span>
+    <div class="acts"><button id="bkContents">Contents</button><a class="dl" href="guide-photos/Home-Buying-Guide.pdf" download>Download PDF</a><button class="x" id="bkClose" aria-label="Close booklet">&times;</button></div>
+  </div>
+  <iframe id="bkFrame" title="Home buying guide booklet"></iframe>
+</div>
+
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
@@ -411,7 +431,13 @@ body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest
     var h=i===0?location.pathname:'#'+s.id;
     if(push!==false)history.replaceState(null,'',h);
   }
-  function fromHash(){var id=decodeURIComponent(location.hash.slice(1));var k=slides.findIndex(function(s){return s.id===id;});go(k<0?0:k,false);}
+  var bk=document.getElementById('booklet'),bkf=document.getElementById('bkFrame');
+  function openBk(sec){if(!bkf.getAttribute('src'))bkf.setAttribute('src','booklet.html'+(sec?'#'+sec:''));else if(sec){var ok=false;try{var el=bkf.contentDocument.getElementById(sec);if(el){el.scrollIntoView();ok=true;}}catch(e){}if(!ok)bkf.setAttribute('src','booklet.html#'+sec);}bk.classList.add('open');bk.setAttribute('aria-hidden','false');}
+  function closeBk(){bk.classList.remove('open');bk.setAttribute('aria-hidden','true');if(location.hash==='#booklet')history.replaceState(null,'',cur>0?'#'+slides[cur].id:location.pathname);}
+  document.getElementById('bookBtn').onclick=function(){closeD();var s=slides[cur];openBk(s&&s.dataset.n?'b-'+s.id:'');};
+  document.getElementById('bkClose').onclick=closeBk;
+  document.getElementById('bkContents').onclick=function(){openBk('b-contents');};
+  function fromHash(){var id=decodeURIComponent(location.hash.slice(1));if(id==='booklet'){go(0,false);openBk('');return;}var k=slides.findIndex(function(s){return s.id===id;});go(k<0?0:k,false);}
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#"]');if(!a)return;
     var k=slides.findIndex(function(s){return '#'+s.id===a.getAttribute('href');});
@@ -438,13 +464,14 @@ body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest
   }
   document.getElementById('next').onclick=next;
   document.addEventListener('keydown',function(e){
+    if(bk.classList.contains('open')){if(e.key==='Escape')closeBk();return;}
     if(e.key==='ArrowRight'||e.key==='PageDown')next();
     if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
-    if(e.key==='Escape')closeD();
+    if(e.key==='Escape'){closeD();closeBk();}
   });
   var tx=null,ty=null;
   document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
-  document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?next():go(cur-1));tx=null;},{passive:true});
+  document.addEventListener('touchend',function(e){if(tx===null||bk.classList.contains('open'))return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?next():go(cur-1));tx=null;},{passive:true});
   var d=document.getElementById('drawer'),mb=document.getElementById('menuBtn');
   function openD(){d.classList.add('open');d.setAttribute('aria-hidden','false');mb.setAttribute('aria-expanded','true');}
   function closeD(){d.classList.remove('open');d.setAttribute('aria-hidden','true');mb.setAttribute('aria-expanded','false');}
