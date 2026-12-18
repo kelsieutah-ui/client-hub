@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Listing Consultation Guide, the booklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--forest:#2B3D30;--deep:#1C2A22;--paper:#F6F1EA;--ink:#1C1C1C;--soft:#6B6B64;--sage:#99A189;--line:#D9D7CD;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;}
+*{box-sizing:border-box}
+html{background:#2a332d;scroll-behavior:smooth}
+body{margin:0;padding:28px 14px 60px;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{position:relative;width:100%;max-width:816px;min-height:1056px;margin:0 auto 28px;background:var(--paper);box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+a{color:var(--forest)}
+p,li{text-wrap:pretty;hyphens:none} h1,h2,h3,h4{text-wrap:balance}
+/* cover */
+.cover{color:var(--paper);justify-content:flex-end;background:var(--deep) center bottom/cover no-repeat}
+
+.cover .in{position:relative;padding:0 64px 72px}
+.cover .lab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:5.4rem;line-height:.9;letter-spacing:-.03em;margin:18px 0 22px}
+.cover h1 em{font-style:italic}
+.cover p{max-width:40ch;font-size:1.02rem;line-height:1.6;margin:0 0 30px}
+.cover .by{border-top:1px solid #8a8c84;padding-top:18px;font-family:"Times New Roman",serif;font-size:1.1rem}
+.cover .by small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:4px}
+/* contents */
+.contents{padding:64px 72px}
+.contents .lab,.back .lab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.contents h2,.back h2{font-family:var(--serif);font-weight:400;font-size:3.6rem;line-height:.95;letter-spacing:-.02em;margin:12px 0 22px}
+.contents h2 em,.back h2 em{font-style:italic}
+.contents ol{list-style:none;margin:0;padding:0;columns:1}
+.contents li a{display:flex;gap:18px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.28rem;line-height:1.15}
+.contents li a span{font-family:var(--sans);font-size:.72rem;color:var(--soft);min-width:24px}
+.contents .chapnote{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);margin:18px 0 2px}
+/* stage pages */
+.stage .ph{height:330px;flex:none;background:var(--deep) center/cover no-repeat}
+.stage .txt{padding:44px 72px 70px;flex:1}
+.kick{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.kick span:last-child{color:var(--forest)}
+.stage h2{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;letter-spacing:-.02em;margin:0 0 22px;color:var(--ink)}
+.stage p,.stage li{font-size:.98rem;line-height:1.68;color:#2a2a28}
+.stage p{margin:0 0 1em}
+.stage ul,.stage ol{padding-left:20px;margin:0 0 1.1em}
+.stage li{margin-bottom:5px}
+.stage h4{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;color:var(--forest);margin:26px 0 8px}
+.stage strong{font-weight:600}
+.stage .callout{border-left:1px solid var(--sage);padding:2px 0 2px 18px;margin:16px 0;color:var(--soft);font-size:.93rem}
+.stage .warning{border-left:2px solid #b5615a;background:#FBF1EE;padding:14px 18px 4px;margin:18px 0;border-radius:0 8px 8px 0}
+.stage .warning,.stage .warning *{color:#6f2620;font-size:.93rem}
+.stage .ed-link{font-weight:500}
+.vid a{font-weight:500}
+.textme{margin-top:26px !important;padding-top:18px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:1.3rem !important;line-height:1.3 !important;color:var(--forest) !important}
+.textme span{display:block;font-family:var(--sans);font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;padding:0 72px 30px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+/* back */
+.back{padding:80px 72px;justify-content:space-between}
+.back .contact a{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--forest);text-decoration:none;margin-bottom:6px}
+.back .legal{border-top:1px solid var(--line);padding-top:20px;font-size:.78rem;line-height:1.6;color:var(--soft)}
+.back .legal b{display:block;font-family:"Times New Roman",serif;font-weight:400;font-size:1.05rem;color:var(--ink)}
+/* phones */
+@media (max-width:700px){
+  body{padding:12px 8px 40px}
+  .page{min-height:0}
+  .cover{min-height:92vh}
+  .cover .in,.contents,.stage .txt,.back{padding-left:26px;padding-right:26px}
+  .cover h1{font-size:3.4rem}
+  .contents h2,.back h2{font-size:2.6rem}
+  .stage .ph{height:220px}
+  .stage h2{font-size:2.2rem}
+  .foot{padding:0 26px 22px}
+}
+/* print = the PDF */
+@page{size:8.5in 11in;margin:0}
+@media print{
+  html,body{background:none;padding:0}
+  .page{width:8.5in;max-width:none;min-height:11in;margin:0;box-shadow:none;break-after:page}
+  .stage{min-height:11in}
+  .stage .ph{height:3in}
+  .stage .txt{padding:32px 64px 30px}
+  .stage p,.stage li{font-size:.9rem;line-height:1.6}
+  .stage h2{font-size:2.6rem;margin-bottom:16px}
+  .foot{padding:0 64px 26px}
+  .contents li a{break-inside:avoid}
+  .stage.long .ph{height:1.7in}
+  .stage.longer .ph{height:1.1in}
+  .stage.longer p,.stage.longer li{font-size:.84rem;line-height:1.5}
+  .stage.longer h4{font-size:1.25rem;margin:16px 0 6px}
+  .stage.longer .txt{padding-top:22px}
+  a{text-decoration:none}
+  .cover{height:11in}
+}
+</style></head><body>
+<section class="page cover" id="b-cover" style="background-image:url(guide-photos/web/shot-00.jpg)">
+  <div class="in">
+    <div class="lab">The booklet</div>
+    <h1><em>Your</em><br/>listing consultation</h1>
+    <p>Seven stages, from your first conversation to a signed plan for your home. Guide one of three. Keep it handy, and text&nbsp;Kelsie any&nbsp;time.</p>
+    <div class="by">Kelsie Jimenez<small>The Perry Group | Real Broker LLC</small></div>
+  </div>
+</section>
+<section class="page contents" id="b-contents">
+  <div class="lab">Inside</div>
+  <h2><em>Your</em> 7 stages</h2>
+  <p class="chapnote">Guide one of three</p><ol><li><a href="#b-questionnaire"><span>01</span>Tell Kelsie About Your Home</a></li><li><a href="#b-consultation"><span>02</span>Book Your Listing Consultation</a></li><li><a href="#b-who-youre-hiring"><span>03</span>Who You're Hiring</a></li><li><a href="#b-listing-agreement"><span>04</span>Understanding Your Listing Agreement</a></li><li><a href="#b-pricing"><span>05</span>How We Set Your Price</a></li><li><a href="#b-net-sheet"><span>06</span>Know Your Walk Away Number</a></li><li><a href="#b-game-plan"><span>07</span>Your Go-to-Market Game Plan</a></li></ol>
+</section>
+
+<section class="page stage" id="b-questionnaire">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-01.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 01</span></div>
+    <h2>Tell Kelsie About Your Home</h2>
+    <p>Before we sit down, take about five minutes to fill out your seller questionnaire. It tells Kelsie your timeline, what you love about the home, what you have updated, and where you are headed next, so your consultation is about your house and not a generic pitch.</p>
+<p><a class="ed-link" href="https://clients.kelsiejimenez.com/seller-questionnaire.html" target="_top">Fill out your seller questionnaire</a></p>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie at 801.420.2284 when your questionnaire is in and we will set the consultation.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>01</span></div>
+</section>
+<section class="page stage" id="b-consultation">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-03.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 02</span></div>
+    <h2>Book Your Listing Consultation</h2>
+    <p>This is a no-pressure sit-down at your home. Kelsie walks the house with you, listens to your goals, and lays out exactly how she would sell it. You will leave knowing the plan, the likely price range, and what happens next, whether or not you list right away.</p>
+<p><a class="ed-link" href="https://calendly.com/kelsie-utah/30min" rel="noopener" target="_top">Book your listing consultation</a></p>
+<h4>What we will cover</h4>
+<ul>
+<li>Your timeline and where you are moving next</li>
+<li>A walk through the house, room by room</li>
+<li>What buyers in your area are paying for right now</li>
+<li>How your home will be marketed, start to finish</li>
+<li>Your estimated net, so you know your walk away number</li>
+</ul>
+<h4>Helpful to have on hand</h4>
+<ul>
+<li>A rough mortgage payoff amount</li>
+<li>HOA name, dues, and contact, if you have one</li>
+<li>A list of upgrades and the year you did them (roof, HVAC, water heater, flooring, kitchen)</li>
+</ul>
+    <p class="textme"><span>Text Kelsie</span>Text 801.420.2284 to book, or tap the calendar link above.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>02</span></div>
+</section>
+<section class="page stage" id="b-who-youre-hiring">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-07.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 03</span></div>
+    <h2>Who You're Hiring</h2>
+    <p>Kelsie sells homes with The Perry Group, the number one performing team in Utah. That means you get one agent who knows you and your home, backed by a team of more than 175 agents who have sold over 4,000 homes here in Utah. Every one of them is a potential source for your buyer.</p>
+<h4>What you can expect from Kelsie</h4>
+<ul>
+<li>A weekly phone call while you are listed, every week, even when the news is quiet</li>
+<li>Tell it like it is honesty about price, condition, and feedback</li>
+<li>Creative problem solving when something gets in the way</li>
+<li>Fast answers. Text is the quickest way to reach her</li>
+</ul>
+<div class="callout">Selling a home is about more than the number. There will be bumps, and Kelsie's job is to see them coming and keep your sale moving.</div>
+    <p class="textme"><span>Text Kelsie</span>Want to talk to a past client first? Text Kelsie and she will connect you.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>03</span></div>
+</section>
+<section class="page stage" id="b-listing-agreement">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-08.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 04</span></div>
+    <h2>Understanding Your Listing Agreement</h2>
+    <p>When you decide to list, you will sign an Exclusive Right to Sell agreement. It spells out the working relationship: how long the listing runs, the list price, how Kelsie is paid, and what she is obligated to do for you. It also means Kelsie owes you a fiduciary duty. Her job is to protect your interests, not the buyer's.</p>
+<h4>What you will sign at the same time</h4>
+<ul>
+<li><strong>Exclusive Right to Sell</strong>, the listing agreement itself</li>
+<li><strong>Media waiver</strong>, permission to photograph and film the home for marketing</li>
+<li><strong>Title paperwork</strong>, so the title company can open your file and confirm ownership</li>
+</ul>
+<p>Kelsie will walk you through every page before you sign. No question is too small.</p>
+<!-- future listing agreement walkthrough video embed goes here -->
+    <p class="textme"><span>Text Kelsie</span>Questions on the listing agreement, text 801.420.2284 before you sign anything.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>04</span></div>
+</section>
+<section class="page stage" id="b-pricing">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-02.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 05</span></div>
+    <h2>How We Set Your Price</h2>
+    <p>Your list price is a strategy, not a guess. Kelsie pulls recent sales and current competition, then weighs five things that move the number for your home specifically.</p>
+<ol>
+<li><strong>Your timing</strong>, how soon you need to be sold and moved</li>
+<li><strong>Upgrades</strong>, what has been updated and how recently</li>
+<li><strong>Current condition</strong>, what a buyer will see on the first walk through</li>
+<li><strong>Active competition</strong>, the homes buyers will compare yours to this week</li>
+<li><strong>Online bracketing</strong>, landing in the search price ranges where your buyers are looking</li>
+</ol>
+<h4>How the market will tell us if we got it right</h4>
+<p>We will not know true market value until buyers respond. There are three ways they do:</p>
+<ul>
+<li><strong>Lots of showings and an offer or two in week one.</strong> We priced and marketed it right.</li>
+<li><strong>A few showings and no offers in two weeks.</strong> We are in the ballpark and may need a small adjustment, usually 3 to 5 percent.</li>
+<li><strong>Little to no showings and no offers after two weeks.</strong> We are priced above the market and need a larger adjustment, usually 5 to 7 percent.</li>
+</ul>
+<div class="callout">Think of the list price as an invitation. Its job is to get the right buyers through the door.</div>
+    <p class="textme"><span>Text Kelsie</span>Saw a neighbor's home go up for sale? Text Kelsie the address and she will tell you how it compares.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>05</span></div>
+</section>
+<section class="page stage" id="b-net-sheet">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-09.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 06</span></div>
+    <h2>Know Your Walk Away Number</h2>
+    <p>The sale price is not what lands in your bank account. Kelsie will run a personalized net sheet so you see your real number before you list, and again for every offer.</p>
+<h4>What comes out of the sale price</h4>
+<ul>
+<li>Your mortgage payoff and any other liens</li>
+<li>Brokerage fees</li>
+<li>Title and escrow fees, plus the owner's title policy</li>
+<li>Any seller paid closing costs or concessions you agree to</li>
+<li>A home warranty, if you choose to offer one</li>
+<li>Prorated property taxes and HOA dues</li>
+</ul>
+<p><a class="ed-link" href="https://guide.kelsiejimenez.com/seller-net-sheet.html" rel="noopener" target="_top">Try the seller net sheet calculator</a></p>
+<p>Change the price, fees, or payoff and watch your number update. When offers come in, the Compare Offers tab shows why the highest price is not always the highest net.</p>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie your payoff amount when you have it and she will tighten up your net sheet.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>06</span></div>
+</section>
+<section class="page stage" id="b-game-plan">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-12.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide one of three</span><span>Stage 07</span></div>
+    <h2>Your Go-to-Market Game Plan</h2>
+    <p>Homes perform best when they hit the market on a Thursday, right before the weekend. To launch on a Thursday, cleaning and photos happen two to three weeks before. Here is how the runway looks once you sign.</p>
+<ol>
+<li><strong>Clean and prep.</strong> Start packing, clear clutter, and work the prep list together.</li>
+<li><strong>Photo and video day.</strong> Full photos, an immersive video tour, and designer style detail shots.</li>
+<li><strong>Coming soon.</strong> The sign goes in the yard to build interest, with no showings yet.</li>
+<li><strong>Your own website.</strong> A site built just for your listing that tracks every visitor.</li>
+<li><strong>Social goes out.</strong> A long form video, three or four reels, and photo posts.</li>
+<li><strong>Postcard campaign.</strong> Open house, just listed, under contract, and sold cards to the neighborhood.</li>
+<li><strong>Opening weekend.</strong> Open houses Friday, Saturday, and Sunday, then showings open up.</li>
+</ol>
+<p>Your next guide, <a href="seller-prep.html">Getting Your Home Ready</a>, walks through every prep step in order.</p>
+    <p class="textme"><span>Text Kelsie</span>Ready to pick a launch Thursday? Text Kelsie and she will work backward to set your photo day.</p>
+  </div>
+  <div class="foot"><span>Listing Consultation Guide</span><span>07</span></div>
+</section>
+<section class="page back" id="b-back">
+  <div>
+    <div class="lab">Always available</div>
+    <h2><em>Text</em> is the fastest.</h2>
+    <p style="font-size:1.02rem;line-height:1.7;max-width:44ch">Any question, any stage, any time. Kelsie reads every message and gets back the same day when she can, next business day at the latest.</p>
+    <div class="contact"><a href="sms:+18014202284">801.420.2284</a><a href="mailto:kelsie.jimenez@theperry.group">kelsie.jimenez@theperry.group</a></div>
+  </div>
+  <div class="legal"><b>Kelsie Jimenez</b>The Perry Group | Real Broker LLC<br/>2168 W Grove Pkwy, Suite 225, Pleasant Grove, UT 84062<br/>Utah Real Estate License 11407496-SA00<br/><br/>This is a private client resource. Not for distribution. Every transaction is different, this guide is a general roadmap, not legal or tax advice.</div>
+</section>
+</body></html>
