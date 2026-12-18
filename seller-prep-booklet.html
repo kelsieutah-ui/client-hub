@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Home Prep Guide, the booklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--forest:#2B3D30;--deep:#1C2A22;--paper:#F6F1EA;--ink:#1C1C1C;--soft:#6B6B64;--sage:#99A189;--line:#D9D7CD;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;}
+*{box-sizing:border-box}
+html{background:#2a332d;scroll-behavior:smooth}
+body{margin:0;padding:28px 14px 60px;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{position:relative;width:100%;max-width:816px;min-height:1056px;margin:0 auto 28px;background:var(--paper);box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+a{color:var(--forest)}
+p,li{text-wrap:pretty;hyphens:none} h1,h2,h3,h4{text-wrap:balance}
+/* cover */
+.cover{color:var(--paper);justify-content:flex-end;background:var(--deep) center bottom/cover no-repeat}
+
+.cover .in{position:relative;padding:0 64px 72px}
+.cover .lab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:5.4rem;line-height:.9;letter-spacing:-.03em;margin:18px 0 22px}
+.cover h1 em{font-style:italic}
+.cover p{max-width:40ch;font-size:1.02rem;line-height:1.6;margin:0 0 30px}
+.cover .by{border-top:1px solid #8a8c84;padding-top:18px;font-family:"Times New Roman",serif;font-size:1.1rem}
+.cover .by small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:4px}
+/* contents */
+.contents{padding:64px 72px}
+.contents .lab,.back .lab{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.contents h2,.back h2{font-family:var(--serif);font-weight:400;font-size:3.6rem;line-height:.95;letter-spacing:-.02em;margin:12px 0 22px}
+.contents h2 em,.back h2 em{font-style:italic}
+.contents ol{list-style:none;margin:0;padding:0;columns:1}
+.contents li a{display:flex;gap:18px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.28rem;line-height:1.15}
+.contents li a span{font-family:var(--sans);font-size:.72rem;color:var(--soft);min-width:24px}
+.contents .chapnote{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);margin:18px 0 2px}
+/* stage pages */
+.stage .ph{height:330px;flex:none;background:var(--deep) center/cover no-repeat}
+.stage .txt{padding:44px 72px 70px;flex:1}
+.kick{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.kick span:last-child{color:var(--forest)}
+.stage h2{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;letter-spacing:-.02em;margin:0 0 22px;color:var(--ink)}
+.stage p,.stage li{font-size:.98rem;line-height:1.68;color:#2a2a28}
+.stage p{margin:0 0 1em}
+.stage ul,.stage ol{padding-left:20px;margin:0 0 1.1em}
+.stage li{margin-bottom:5px}
+.stage h4{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;color:var(--forest);margin:26px 0 8px}
+.stage strong{font-weight:600}
+.stage .callout{border-left:1px solid var(--sage);padding:2px 0 2px 18px;margin:16px 0;color:var(--soft);font-size:.93rem}
+.stage .warning{border-left:2px solid #b5615a;background:#FBF1EE;padding:14px 18px 4px;margin:18px 0;border-radius:0 8px 8px 0}
+.stage .warning,.stage .warning *{color:#6f2620;font-size:.93rem}
+.stage .ed-link{font-weight:500}
+.vid a{font-weight:500}
+.textme{margin-top:26px !important;padding-top:18px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:1.3rem !important;line-height:1.3 !important;color:var(--forest) !important}
+.textme span{display:block;font-family:var(--sans);font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;padding:0 72px 30px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+/* back */
+.back{padding:80px 72px;justify-content:space-between}
+.back .contact a{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--forest);text-decoration:none;margin-bottom:6px}
+.back .legal{border-top:1px solid var(--line);padding-top:20px;font-size:.78rem;line-height:1.6;color:var(--soft)}
+.back .legal b{display:block;font-family:"Times New Roman",serif;font-weight:400;font-size:1.05rem;color:var(--ink)}
+/* phones */
+@media (max-width:700px){
+  body{padding:12px 8px 40px}
+  .page{min-height:0}
+  .cover{min-height:92vh}
+  .cover .in,.contents,.stage .txt,.back{padding-left:26px;padding-right:26px}
+  .cover h1{font-size:3.4rem}
+  .contents h2,.back h2{font-size:2.6rem}
+  .stage .ph{height:220px}
+  .stage h2{font-size:2.2rem}
+  .foot{padding:0 26px 22px}
+}
+/* print = the PDF */
+@page{size:8.5in 11in;margin:0}
+@media print{
+  html,body{background:none;padding:0}
+  .page{width:8.5in;max-width:none;min-height:11in;margin:0;box-shadow:none;break-after:page}
+  .stage{min-height:11in}
+  .stage .ph{height:3in}
+  .stage .txt{padding:32px 64px 30px}
+  .stage p,.stage li{font-size:.9rem;line-height:1.6}
+  .stage h2{font-size:2.6rem;margin-bottom:16px}
+  .foot{padding:0 64px 26px}
+  .contents li a{break-inside:avoid}
+  .stage.long .ph{height:1.7in}
+  .stage.longer .ph{height:1.1in}
+  .stage.longer p,.stage.longer li{font-size:.84rem;line-height:1.5}
+  .stage.longer h4{font-size:1.25rem;margin:16px 0 6px}
+  .stage.longer .txt{padding-top:22px}
+  a{text-decoration:none}
+  .cover{height:11in}
+}
+</style></head><body>
+<section class="page cover" id="b-cover" style="background-image:url(guide-photos/web/shot-06.jpg)">
+  <div class="in">
+    <div class="lab">The booklet</div>
+    <h1><em>Getting</em><br/>your home ready</h1>
+    <p>Seven stages, from the prep walkthrough to your first showing. Guide two of three. Keep it handy, and text&nbsp;Kelsie any&nbsp;time.</p>
+    <div class="by">Kelsie Jimenez<small>The Perry Group | Real Broker LLC</small></div>
+  </div>
+</section>
+<section class="page contents" id="b-contents">
+  <div class="lab">Inside</div>
+  <h2><em>Your</em> 7 stages</h2>
+  <p class="chapnote">Guide two of three</p><ol><li><a href="#b-pre-listing-prep"><span>01</span>Start With the Prep Playbook</a></li><li><a href="#b-action-items"><span>02</span>Your Action Items</a></li><li><a href="#b-mls-input-sheet"><span>03</span>The MLS Input Sheet</a></li><li><a href="#b-staging"><span>04</span>Staging and Your Must-Do List</a></li><li><a href="#b-photo-day"><span>05</span>Photo Day</a></li><li><a href="#b-coming-soon"><span>06</span>Coming Soon</a></li><li><a href="#b-showing-ready"><span>07</span>Getting Showing Ready</a></li></ol>
+</section>
+
+<section class="page stage" id="b-pre-listing-prep">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-05.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 01</span></div>
+    <h2>Start With the Prep Playbook</h2>
+    <p>The prep phase is where listings are won. Kelsie's full room by room playbook is the same one she uses on every listing. Read the parts that apply to your home, then Kelsie will walk the house with you before anyone touches a thing.</p>
+<p><a class="ed-link" href="https://listingprep.kelsiejimenez.com/" rel="noopener" target="_top">Open the listing prep playbook</a></p>
+<h4>Where to start reading</h4>
+<ul>
+<li><a href="https://listingprep.kelsiejimenez.com/first-impressions.html" rel="noopener" target="_blank">First impressions</a>, the curb and front door</li>
+<li><a href="https://listingprep.kelsiejimenez.com/fix-or-skip.html" rel="noopener" target="_blank">Fix or skip</a>, which repairs pay you back</li>
+<li><a href="https://listingprep.kelsiejimenez.com/clean-declutter.html" rel="noopener" target="_blank">Clean and declutter</a>, the cheapest upgrade there is</li>
+</ul>
+<div class="callout">Kelsie walks your home before the price is final. That walkthrough feeds your pricing conversation, so do not skip it.</div>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie a couple of times that work for the prep walkthrough.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>01</span></div>
+</section>
+<section class="page stage" id="b-action-items">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-04.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 02</span></div>
+    <h2>Your Action Items</h2>
+    <p>A handful of things make the listing come together cleanly. These are the ones that trip sellers up when they are left for later, so knock them out early.</p>
+<h4>Please gather</h4>
+<ul>
+<li>Your mortgage payoff amount, so the net sheet is real</li>
+<li>HOA contact, monthly dues, and any HOA documents, if you have one</li>
+<li>A spare house key for the lockbox, ready before photo day</li>
+<li>Service records for the roof, furnace, AC, water heater, or other big systems</li>
+<li>Trust, estate, or divorce paperwork, if the home is held that way</li>
+</ul>
+<h4>Paperwork Kelsie will send you</h4>
+<ul>
+<li>Seller Property Condition Disclosure, where you share what you know about the home</li>
+<li>Lead based paint disclosure, for homes built before 1978</li>
+</ul>
+<p>Once these are in, Kelsie builds your net sheet and your MLS listing.</p>
+    <p class="textme"><span>Text Kelsie</span>If anything on this list feels like a project, text Kelsie and we will figure it out together.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>02</span></div>
+</section>
+<section class="page stage" id="b-mls-input-sheet">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-02.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 03</span></div>
+    <h2>The MLS Input Sheet</h2>
+    <p>This is the sheet your MLS listing is built from, and the MLS feeds Zillow, Realtor.com, Redfin, and every other site buyers use. Kelsie will send it over and walk you through the fields that matter.</p>
+<h4>What it covers</h4>
+<ul>
+<li>Square footage, bedrooms, bathrooms, and lot details</li>
+<li>HOA information and what the dues include</li>
+<li>Appliances and items that stay with the home</li>
+<li>Upgrades and features worth calling out</li>
+<li>The details that shape how your listing reads to buyers</li>
+</ul>
+<div class="callout">Accuracy matters here. Buyers compare homes by these numbers, and a miss tends to show up later in an inspection or appraisal.</div>
+    <p class="textme"><span>Text Kelsie</span>Not sure on a measurement or a year? Text Kelsie and she will verify it with county records.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>03</span></div>
+</section>
+<section class="page stage" id="b-staging">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-07.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 04</span></div>
+    <h2>Staging and Your Must-Do List</h2>
+    <p>Before photos, Kelsie will set a staging appointment and leave you a short must-do list for each part of the house. The goal is simple: help a buyer picture their own life in your home.</p>
+<h4>Room by room</h4>
+<ul>
+<li><strong>Front entry.</strong> Clean door, fresh mat, nothing stored on the porch.</li>
+<li><strong>Kitchen.</strong> Counters nearly bare, small appliances put away, fridge front cleared.</li>
+<li><strong>Family room.</strong> Furniture pulled into conversation groups, extra pieces stored.</li>
+<li><strong>Bedrooms.</strong> Beds made, nightstands cleared, closets thinned out.</li>
+<li><strong>Bathrooms.</strong> Fresh towels, personal items out of sight.</li>
+<li><strong>Backyard.</strong> Lawn mowed, toys and hoses put away, patio set up.</li>
+</ul>
+<p>Start packing now. Pull about a third of what is in each closet, and box up personal photos and collections. You are moving anyway.</p>
+    <p class="textme"><span>Text Kelsie</span>Wondering if something stays or goes? Text Kelsie a photo.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>04</span></div>
+</section>
+<section class="page stage" id="b-photo-day">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-09.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 05</span></div>
+    <h2>Photo Day</h2>
+    <p>Photos decide showings. Photo day is an all day event with staging and a final clean before the photographer and videographer arrive, so plan to be out of the house for most of the day.</p>
+<h4>The morning of, at a minimum</h4>
+<ul>
+<li>Every shade and blind open</li>
+<li>Every light on, with warm white bulbs matched throughout</li>
+<li>Counters at three items or fewer in the kitchen and baths</li>
+<li>Toilet lids closed, everywhere</li>
+<li>Cars off the driveway and the curb in front</li>
+<li>Trash cans out of sight, pet gear put away</li>
+<li>Spare key ready for the lockbox</li>
+</ul>
+<p><a class="ed-link" href="https://listingprep.kelsiejimenez.com/staging-light-photos.html" rel="noopener" target="_top">Read the staging, light, and photos chapter</a></p>
+<div class="callout">Do not stress about perfect. Kelsie walks through before the photographer starts.</div>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie when you are heading out on photo day so the team knows the house is ready.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>05</span></div>
+</section>
+<section class="page stage" id="b-coming-soon">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-01.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 06</span></div>
+    <h2>Coming Soon</h2>
+    <p>With photos done, the buzz starts before the listing goes live. This is where your marketing gets built.</p>
+<ul>
+<li>The sign goes in your yard and the lockbox goes on the door</li>
+<li>Your listing website is built and starts tracking visitors</li>
+<li>Social videos, reels, and photo posts are edited and scheduled</li>
+<li>Postcards and door hangers go to the neighborhood</li>
+<li>Kelsie reviews the newest sold and active homes to confirm the price</li>
+</ul>
+<div class="callout">No showings until opening weekend. Holding showings builds demand, so every buyer gets a fair first look at the same time.</div>
+    <p class="textme"><span>Text Kelsie</span>Neighbors asking about the sign? Text Kelsie their name. Neighbors often know the next buyer.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>06</span></div>
+</section>
+<section class="page stage" id="b-showing-ready">
+  <div class="ph" style="background-image:url(guide-photos/web/shot-10.jpg)"></div>
+  <div class="txt">
+    <div class="kick"><span>Guide two of three</span><span>Stage 07</span></div>
+    <h2>Getting Showing Ready</h2>
+    <p>Showings come by text or call, whichever you prefer. Sometimes you get a day of notice, sometimes an hour. You will usually get a window, like 10 to 11 a.m., though the showing may not take the full hour. Please plan to be away while buyers are there.</p>
+<h4>Tell Kelsie your showing preferences</h4>
+<ul>
+<li>Days or hours that never work</li>
+<li>Pets, and any instructions for them</li>
+<li>Shoes on or off</li>
+<li>How much notice you need</li>
+</ul>
+<h4>Your quick showing checklist</h4>
+<ol>
+<li><strong>Whole house.</strong> Blinds open, lights on, comfortable temperature, soft music, a welcoming scent, clutter and shoes put away, floors swept.</li>
+<li><strong>Bedrooms.</strong> Beds made, clothes put away, nightstands cleared, closet doors closed.</li>
+<li><strong>Kitchen.</strong> Sink empty, counters wiped, dish rack and soap stashed, trash out.</li>
+<li><strong>Bathrooms.</strong> Fresh towels, counters wiped, personal items put away, toilet lids closed.</li>
+<li><strong>Pets and outside.</strong> Pets secured or out, garage doors down, cars moved so buyers can park.</li>
+</ol>
+<p>Your last guide, <a href="seller-transaction.html">Listed to Closed</a>, picks up the day you go live.</p>
+    <p class="textme"><span>Text Kelsie</span>Text Kelsie your showing preferences and she will set the rules before you go live.</p>
+  </div>
+  <div class="foot"><span>Home Prep Guide</span><span>07</span></div>
+</section>
+<section class="page back" id="b-back">
+  <div>
+    <div class="lab">Always available</div>
+    <h2><em>Text</em> is the fastest.</h2>
+    <p style="font-size:1.02rem;line-height:1.7;max-width:44ch">Any question, any stage, any time. Kelsie reads every message and gets back the same day when she can, next business day at the latest.</p>
+    <div class="contact"><a href="sms:+18014202284">801.420.2284</a><a href="mailto:kelsie.jimenez@theperry.group">kelsie.jimenez@theperry.group</a></div>
+  </div>
+  <div class="legal"><b>Kelsie Jimenez</b>The Perry Group | Real Broker LLC<br/>2168 W Grove Pkwy, Suite 225, Pleasant Grove, UT 84062<br/>Utah Real Estate License 11407496-SA00<br/><br/>This is a private client resource. Not for distribution. Every transaction is different, this guide is a general roadmap, not legal or tax advice.</div>
+</section>
+</body></html>
