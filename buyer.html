@@ -450,7 +450,7 @@ body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest
   });
   window.addEventListener('hashchange',fromHash);
   document.getElementById('prev').onclick=function(){go(cur-1);};
-  var CLIPS={"0": "guide-photos/clips/00.mp4", "1": "guide-photos/clips/01.mp4", "2": "guide-photos/clips/02.mp4", "3": "guide-photos/clips/03.mp4", "4": "guide-photos/clips/04.mp4", "5": "guide-photos/clips/05.mp4", "6": "guide-photos/clips/06.mp4", "7": "guide-photos/clips/07.mp4", "8": "guide-photos/clips/08.mp4", "9": "guide-photos/clips/09.mp4", "13": "guide-photos/clips/13.mp4", "14": "guide-photos/clips/14.mp4"};
+  var CLIPS={"0": "guide-photos/clips/00.mp4", "1": "guide-photos/clips/01.mp4", "2": "guide-photos/clips/02.mp4", "3": "guide-photos/clips/03.mp4", "4": "guide-photos/clips/04.mp4", "5": "guide-photos/clips/05.mp4", "6": "guide-photos/clips/06.mp4", "7": "guide-photos/clips/07.mp4", "8": "guide-photos/clips/08.mp4", "9": "guide-photos/clips/09.mp4", "10": "guide-photos/clips/10.mp4", "11": "guide-photos/clips/11.mp4", "12": "guide-photos/clips/12.mp4", "13": "guide-photos/clips/13.mp4", "14": "guide-photos/clips/14.mp4"};
   var busy=false,CACHE={};
   function prep(i){var src=CLIPS[i];if(!src)return null;if(CACHE[i])return CACHE[i];var v=document.createElement('video');v.className='clip';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=src;try{v.load();}catch(e){}CACHE[i]=v;return v;}
   function next(){
