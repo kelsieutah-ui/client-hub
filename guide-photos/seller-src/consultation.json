@@ -1,0 +1,24 @@
+{
+ "page": "seller-consultation.html",
+ "booklet": "seller-consultation-booklet.html",
+ "title": "Listing Consultation Guide",
+ "desc": "Your listing consultation guide: getting to know your home, pricing, your net, and the plan to go to market.",
+ "h1": "<em>Your</em><br/>listing consultation",
+ "intro": "Seven stages, from your first conversation to a signed plan for your home. This is guide one of three. Jump to the stage you are in, or text&nbsp;Kelsie any&nbsp;time.",
+ "booklet_intro": "Seven stages, from your first conversation to a signed plan for your home. Guide one of three. Keep it handy, and text&nbsp;Kelsie any&nbsp;time.",
+ "first_label": "Guide one of three",
+ "chap_from": null,
+ "chap_label": "",
+ "shots": [
+  "shot-00.jpg",
+  "shot-01.jpg",
+  "shot-03.jpg",
+  "shot-07.jpg",
+  "shot-08.jpg",
+  "shot-02.jpg",
+  "shot-09.jpg",
+  "shot-12.jpg",
+  "shot-15.jpg"
+ ],
+ "outro_extra": "<a class=\"next-link\" href=\"seller-prep.html\"><span>Guide two of three</span>Getting Your Home Ready</a>"
+}

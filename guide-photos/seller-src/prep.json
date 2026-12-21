@@ -1,0 +1,24 @@
+{
+ "page": "seller-prep.html",
+ "booklet": "seller-prep-booklet.html",
+ "title": "Home Prep Guide",
+ "desc": "Getting your home ready to sell: the prep playbook, action items, staging, photo day, and showings.",
+ "h1": "<em>Getting</em><br/>your home ready",
+ "intro": "Seven stages, from the prep walkthrough to your first showing. This is guide two of three. Jump to the stage you are in, or text&nbsp;Kelsie any&nbsp;time.",
+ "booklet_intro": "Seven stages, from the prep walkthrough to your first showing. Guide two of three. Keep it handy, and text&nbsp;Kelsie any&nbsp;time.",
+ "first_label": "Guide two of three",
+ "chap_from": null,
+ "chap_label": "",
+ "shots": [
+  "shot-06.jpg",
+  "shot-05.jpg",
+  "shot-04.jpg",
+  "shot-02.jpg",
+  "shot-07.jpg",
+  "shot-09.jpg",
+  "shot-01.jpg",
+  "shot-10.jpg",
+  "shot-11.jpg"
+ ],
+ "outro_extra": "<a class=\"next-link\" href=\"seller-transaction.html\"><span>Guide three of three</span>Listed to Closed</a>"
+}

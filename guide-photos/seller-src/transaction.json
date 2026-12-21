@@ -1,0 +1,28 @@
+{
+ "page": "seller-transaction.html",
+ "booklet": "seller-transaction-booklet.html",
+ "title": "Listed to Closed Guide",
+ "desc": "From going live to closing: showings, offers, every under contract step, and closing day.",
+ "h1": "<em>Listed</em><br/>to closed",
+ "intro": "Eleven stages, from the day you go live to the day it records. This is guide three of three. Kelsie will text you a link to each stage as you reach it, or text&nbsp;Kelsie any&nbsp;time.",
+ "booklet_intro": "Eleven stages, from the day you go live to the day it records. Guide three of three. Keep it handy, and text&nbsp;Kelsie any&nbsp;time.",
+ "first_label": "On the market",
+ "chap_from": 4,
+ "chap_label": "The under contract chapter",
+ "shots": [
+  "shot-00.jpg",
+  "shot-02.jpg",
+  "shot-04.jpg",
+  "shot-05.jpg",
+  "shot-07.jpg",
+  "shot-03.jpg",
+  "shot-06.jpg",
+  "shot-12.jpg",
+  "shot-08.jpg",
+  "shot-11.jpg",
+  "shot-13.jpg",
+  "shot-14.jpg",
+  "shot-15.jpg"
+ ],
+ "outro_extra": "<a class=\"next-link\" href=\"seller.html\"><span>All three seller guides</span>Back to your seller guides</a>"
+}
