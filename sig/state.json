@@ -1,8 +1,8 @@
 {
-  "current_theme": "tree",
+  "current_theme": "bang",
   "current_name_style": "print",
-  "current_tagline": "Merry Christmas",
-  "updated": "2026-12-15",
+  "current_tagline": "Finishing 2026 with a bang",
+  "updated": "2026-12-26",
   "history": [
     {
       "date": "2026-10-24",
@@ -45,6 +45,12 @@
       "theme": "tree",
       "name_style": "print",
       "tagline": "Merry Christmas"
+    },
+    {
+      "date": "2026-12-26",
+      "theme": "bang",
+      "name_style": "print",
+      "tagline": "Finishing 2026 with a bang"
     }
   ]
 }
