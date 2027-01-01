@@ -1,8 +1,8 @@
 {
-  "current_theme": "bang",
+  "current_theme": "fireworks",
   "current_name_style": "print",
-  "current_tagline": "Finishing 2026 with a bang",
-  "updated": "2026-12-26",
+  "current_tagline": "Happy New Year",
+  "updated": "2027-01-01",
   "history": [
     {
       "date": "2026-10-24",
@@ -51,6 +51,12 @@
       "theme": "bang",
       "name_style": "print",
       "tagline": "Finishing 2026 with a bang"
+    },
+    {
+      "date": "2027-01-01",
+      "theme": "fireworks",
+      "name_style": "print",
+      "tagline": "Happy New Year"
     }
   ]
 }
