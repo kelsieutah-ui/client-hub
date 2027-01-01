@@ -1,6 +1,6 @@
 {
   "current_theme": "fireworks",
-  "current_name_style": "print",
+  "current_name_style": "script",
   "current_tagline": "Happy New Year",
   "updated": "2027-01-01",
   "history": [
@@ -56,6 +56,12 @@
       "date": "2027-01-01",
       "theme": "fireworks",
       "name_style": "print",
+      "tagline": "Happy New Year"
+    },
+    {
+      "date": "2027-01-01",
+      "theme": "fireworks",
+      "name_style": "script",
       "tagline": "Happy New Year"
     }
   ]
